@@ -188,7 +188,9 @@ export const Fretboard: React.FC<FretboardProps> = ({
                       >
                         {showMarker ? (
                           <span
-                            className={`flex h-6 w-6 items-center justify-center rounded-full font-mono text-[11px] transition-all duration-150 ${badgeClass}`}
+                            className={`flex h-6 w-6 items-center justify-center rounded-full font-mono text-[11px] ${
+                              isChordFret ? '' : 'transition-all duration-150'
+                            } ${badgeClass}`}
                           >
                             {isChordFret && chordNote?.finger
                               ? labelMode === 'notes'

@@ -15,6 +15,7 @@ import {
 import { audio, GuitarTone } from '../lib/audio';
 import { getNoteName, Tuning } from '../lib/theory';
 import {
+  MidiNoteEvent,
   midiToGuitarPosition,
   midiToTabColumns,
   parseMidiArrayBuffer,
@@ -34,6 +35,15 @@ interface ClasstabMidiViewProps {
   rootPc: number;
   preferFlat: boolean;
   onImportMidiToTabEditor: (lesson: TabLesson) => void;
+}
+
+interface StreamStep {
+  index: number;
+  timeSec: number;
+  durationSec: number;
+  events: MidiNoteEvent[];
+  frets: (number | null)[]; // index 0 = low E .. index 5 = high e
+  noteNames: string[];
 }
 
 const CLASSTAB_LINKS = [
@@ -68,12 +78,53 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
   const [speed, setSpeed] = useState<number>(1.0);
   const [loop, setLoop] = useState<boolean>(true);
   const [currentTimeSec, setCurrentTimeSec] = useState<number>(0);
-  const [activeNotesNow, setActiveNotesNow] = useState<number[]>([]);
+  const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
   const [importedToast, setImportedToast] = useState<boolean>(false);
 
   const rafRef = useRef<number | null>(null);
   const timersRef = useRef<number[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const activeStepBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  // Group MIDI note events into synchronized chord/note steps mapped onto the 6 guitar strings
+  const streamSteps: StreamStep[] = useMemo(() => {
+    const groups: MidiNoteEvent[][] = [];
+    for (const ev of activeMidiData.notes) {
+      const last = groups[groups.length - 1];
+      if (last && Math.abs(ev.timeSec - last[0].timeSec) < 0.045) {
+        last.push(ev);
+      } else {
+        groups.push([ev]);
+      }
+      if (groups.length >= 128) break; // Keep UI snappy even for huge MIDI files
+    }
+
+    return groups.map((grp, idx) => {
+      const sorted = [...grp].sort((a, b) => a.midi - b.midi);
+      const frets: (number | null)[] = [null, null, null, null, null, null];
+      const used = new Set<number>();
+      const noteNames: string[] = [];
+
+      for (const ev of sorted) {
+        noteNames.push(getNoteName(ev.midi, preferFlat));
+        const pos = midiToGuitarPosition(ev.midi, tuning, used);
+        if (pos) {
+          frets[pos.stringIdx] = pos.fret;
+          used.add(pos.stringIdx);
+        }
+      }
+
+      const maxDur = sorted.reduce((m, e) => Math.max(m, e.durationSec), 0.25);
+      return {
+        index: idx,
+        timeSec: sorted[0].timeSec,
+        durationSec: maxDur,
+        events: sorted,
+        frets,
+        noteNames,
+      };
+    });
+  }, [activeMidiData, tuning, preferFlat]);
 
   const stopStream = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -83,67 +134,75 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
       rafRef.current = null;
     }
     setIsPlaying(false);
-    setActiveNotesNow([]);
   };
 
   useEffect(() => {
     return () => stopStream();
   }, []);
 
+  // Auto-scroll active playhead column into view during playback
+  useEffect(() => {
+    if (isPlaying && activeStepBtnRef.current) {
+      activeStepBtnRef.current.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
+  }, [activeStepIdx, isPlaying]);
+
   const selectBuiltInPiece = (piece: ClasstabPiece) => {
     stopStream();
     setSelectedPiece(piece);
     setActiveMidiData(classtabPieceToParsedMidi(piece));
     setCurrentTimeSec(0);
+    setActiveStepIdx(0);
     setUrlError(null);
   };
 
-  const startStream = (midiToPlay: ParsedMidi = activeMidiData) => {
+  const auditionStep = (st: StreamStep) => {
+    setActiveStepIdx(st.index);
+    setCurrentTimeSec(st.timeSec);
+    st.events.forEach((ev, idx) => {
+      audio.playNote(ev.midi, tone, Math.min(1.6, Math.max(0.35, ev.durationSec)), idx * 0.015, ev.velocity);
+    });
+  };
+
+  const startStream = (stepsToPlay: StreamStep[] = streamSteps, totalDuration = activeMidiData.durationSec) => {
     stopStream();
-    if (midiToPlay.notes.length === 0) return;
+    if (stepsToPlay.length === 0) return;
 
     setIsPlaying(true);
     const startWallMs = performance.now();
-    const totalScaledSec = Math.max(0.5, midiToPlay.durationSec / speed);
+    const totalScaledSec = Math.max(0.5, totalDuration / speed);
 
-    // Schedule each MIDI note through Web Audio + live fretboard highlight
-    midiToPlay.notes.forEach((ev) => {
-      const onsetMs = (ev.timeSec / speed) * 1000;
-      const durSec = Math.max(0.15, ev.durationSec / speed);
+    stepsToPlay.forEach((st) => {
+      const onsetMs = (st.timeSec / speed) * 1000;
+      const durSec = Math.max(0.18, st.durationSec / speed);
 
-      const onId = window.setTimeout(() => {
-        audio.playNote(ev.midi, tone, Math.min(2.2, durSec * 1.25), 0, ev.velocity);
-        setActiveNotesNow((prev) => [...prev, ev.midi]);
-      }, onsetMs);
-
-      const offId = window.setTimeout(() => {
-        setActiveNotesNow((prev) => {
-          const idx = prev.indexOf(ev.midi);
-          if (idx === -1) return prev;
-          const next = [...prev];
-          next.splice(idx, 1);
-          return next;
+      const id = window.setTimeout(() => {
+        setActiveStepIdx(st.index);
+        st.events.forEach((ev, i) => {
+          audio.playNote(ev.midi, tone, Math.min(2.0, durSec * 1.25), i * 0.012, ev.velocity);
         });
-      }, onsetMs + Math.min(1200, durSec * 900));
-
-      timersRef.current.push(onId, offId);
+      }, onsetMs);
+      timersRef.current.push(id);
     });
 
-    // End / Loop timer
     const endId = window.setTimeout(() => {
       if (loop) {
-        startStream(midiToPlay);
+        startStream(stepsToPlay, totalDuration);
       } else {
         stopStream();
         setCurrentTimeSec(0);
+        setActiveStepIdx(0);
       }
     }, totalScaledSec * 1000 + 250);
     timersRef.current.push(endId);
 
-    // Smooth progress bar update
     const tick = () => {
       const elapsedSec = (performance.now() - startWallMs) / 1000;
-      setCurrentTimeSec(Math.min(midiToPlay.durationSec, elapsedSec * speed));
+      setCurrentTimeSec(Math.min(totalDuration, elapsedSec * speed));
       if (elapsedSec < totalScaledSec + 0.1) {
         rafRef.current = requestAnimationFrame(tick);
       }
@@ -159,6 +218,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
       const parsed = parseMidiArrayBuffer(buf, file.name.replace(/\.mid$/i, ''));
       setActiveMidiData(parsed);
       setCurrentTimeSec(0);
+      setActiveStepIdx(0);
     } catch (err) {
       setUrlError(
         err instanceof Error ? err.message : 'Could not parse this .mid file.'
@@ -181,12 +241,12 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
       const parsed = parseMidiArrayBuffer(buf, fileName);
       setActiveMidiData(parsed);
       setCurrentTimeSec(0);
+      setActiveStepIdx(0);
       setIsLoadingUrl(false);
-      startStream(parsed);
     } catch {
       setIsLoadingUrl(false);
       setUrlError(
-        'Browser CORS blocked direct streaming from that URL. Download the .mid file from classtab.org and drop it into the uploader below to stream and convert it to a tab instantly!'
+        'Browser CORS blocked direct streaming from that URL. Download the .mid file from classtab.org and drop it into the uploader below to stream and view its notes instantly!'
       );
     }
   };
@@ -213,31 +273,32 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
     window.setTimeout(() => setImportedToast(false), 2000);
   };
 
-  // Map currently sounding MIDI notes onto the Live 6-String Fretboard
+  // Current step (always shows the active or selected step cleanly on the Fretboard!)
+  const currentStep = streamSteps[activeStepIdx] ?? streamSteps[0] ?? null;
+
   const liveMidiOverrides: FretNoteOverride[] | undefined = useMemo(() => {
-    if (activeNotesNow.length === 0) return undefined;
-    const used = new Set<number>();
+    if (!currentStep) return undefined;
     const overrides: FretNoteOverride[] = [];
-    const sorted = [...activeNotesNow].sort((a, b) => a - b);
-    for (const midi of sorted) {
-      const pos = midiToGuitarPosition(midi, tuning, used);
-      if (pos) {
-        used.add(pos.stringIdx);
+    currentStep.frets.forEach((fret, strIdx) => {
+      if (fret !== null) {
+        const midi = tuning.notes[strIdx] + fret;
         overrides.push({
-          stringIdx: pos.stringIdx,
-          fret: pos.fret,
+          stringIdx: strIdx,
+          fret,
           finger: getNoteName(midi, preferFlat),
           isRoot: midi % 12 === rootPc,
         });
       }
-    }
+    });
     return overrides.length > 0 ? overrides : undefined;
-  }, [activeNotesNow, tuning, rootPc, preferFlat]);
+  }, [currentStep, tuning, rootPc, preferFlat]);
 
   const progressPct =
     activeMidiData.durationSec > 0
       ? Math.min(100, (currentTimeSec / activeMidiData.durationSec) * 100)
       : 0;
+
+  const displayStrIndices = [5, 4, 3, 2, 1, 0]; // High e down to Low E
 
   return (
     <div className="space-y-5">
@@ -250,7 +311,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
               <span>Open-Source Guitar Tabs &amp; Live MIDI Streamer</span>
             </div>
             <p className="mt-1 text-xs text-slate-300">
-              Browse thousands of free classical guitar ASCII tabs &amp; MIDI files on{' '}
+              Browse free classical guitar ASCII tabs &amp; MIDI files on{' '}
               <a
                 href="https://www.classtab.org/"
                 target="_blank"
@@ -259,7 +320,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
               >
                 classtab.org
               </a>
-              , stream built-in classical repertoire below, or drop any <code className="text-amber-200">.mid</code> file to watch it play live on the guitar neck and import it into the Tab Editor.
+              , stream repertoire below with live synced 6-string tab &amp; note display, or drop any <code className="text-amber-200">.mid</code> file to play it on the guitar neck.
             </p>
           </div>
           <a
@@ -273,7 +334,6 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
           </a>
         </div>
 
-        {/* Direct Composer Shortcuts on classtab.org */}
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 font-mono text-[10px] font-bold uppercase text-slate-400">
             Browse Free Tabs:
@@ -293,17 +353,15 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
         </div>
       </div>
 
-      {/* Main Bento Split: Left Library + MIDI Uploader | Right Live MIDI Streamer + Fretboard */}
+      {/* Main Bento Split */}
       <div className="grid gap-5 lg:grid-cols-12">
-        {/* Left Column (4 cols): Curated Classtab Repertoire + Custom .mid Loader */}
+        {/* Left Column (4 cols): Custom .mid Loader + Built-in Repertoire */}
         <div className="space-y-4 lg:col-span-4">
-          {/* Upload / Stream Any .mid File */}
           <div className="rounded-2xl border border-cyan-500/30 bg-[#0e111a] p-4 space-y-3">
             <div className="text-xs font-bold uppercase tracking-wider text-cyan-300">
               Stream Any .MID File (Classtab / Open Source)
             </div>
 
-            {/* Drag/Drop or File Picker */}
             <input
               ref={fileInputRef}
               type="file"
@@ -334,7 +392,6 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
               </span>
             </button>
 
-            {/* Paste Direct .mid URL */}
             <div className="flex items-center gap-1.5">
               <div className="flex flex-1 items-center gap-1.5 rounded-xl border border-white/10 bg-[#07090e] px-2.5 py-1.5">
                 <Link2 className="h-3.5 w-3.5 shrink-0 text-slate-400" />
@@ -415,7 +472,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
           </div>
         </div>
 
-        {/* Right Column (8 cols): Active MIDI Stream Player + Live Fretboard */}
+        {/* Right Column (8 cols): Active MIDI Stream Player + Live Fretboard + Live 6-String Tab & Notes */}
         <div className="space-y-4 lg:col-span-8">
           <div className="rounded-2xl border border-white/[0.08] bg-[#0e111a] p-5 shadow-2xl space-y-4">
             {/* Stream Title & Transport */}
@@ -424,7 +481,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
                 <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300">
                   <span>MIDI STREAM READY</span>
                   <span>·</span>
-                  <span>{activeMidiData.notes.length} Notes</span>
+                  <span>{streamSteps.length} Steps ({activeMidiData.notes.length} Notes)</span>
                   <span>·</span>
                   <span>{activeMidiData.bpm} BPM</span>
                 </div>
@@ -495,25 +552,112 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
               </div>
             </div>
 
-            {/* Stream Progress Bar */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
-                <span>
-                  {currentTimeSec.toFixed(1)}s / {activeMidiData.durationSec.toFixed(1)}s
+            {/* Stream Progress Bar & Active Note Badges */}
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <span className="text-slate-400">
+                  {currentTimeSec.toFixed(1)}s / {activeMidiData.durationSec.toFixed(1)}s · Step{' '}
+                  <strong className="text-amber-300">{activeStepIdx + 1}</strong>/{streamSteps.length}
                 </span>
-                <span>
-                  {activeNotesNow.length > 0
-                    ? `Sounding: ${activeNotesNow
-                        .map((m) => getNoteName(m, preferFlat))
-                        .join(' + ')}`
-                    : 'Press Stream MIDI to follow live on the guitar neck'}
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] text-slate-400">Active Note(s):</span>
+                  {currentStep?.noteNames.map((n, i) => (
+                    <span
+                      key={i}
+                      className="rounded-md bg-cyan-400 px-2 py-0.5 font-mono text-xs font-extrabold text-slate-950"
+                    >
+                      {n}
+                    </span>
+                  ))}
+                </div>
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900">
                 <div
                   className="h-full bg-gradient-to-r from-amber-500 to-cyan-400 transition-all duration-75"
                   style={{ width: `${progressPct}%` }}
                 />
+              </div>
+            </div>
+
+            {/* Live MIDI 6-String Tab & Note Sequence Roll */}
+            <div className="rounded-xl border border-white/[0.08] bg-[#080a10] p-3 space-y-2">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-bold text-amber-300">
+                  Live Streaming 6-String Tab &amp; Notes (Click any step to audition)
+                </span>
+                <span className="font-mono text-[10px] text-slate-400">
+                  Auto-mapped to {tuning.name}
+                </span>
+              </div>
+
+              <div className="overflow-x-auto pb-1">
+                <div className="inline-flex min-w-full flex-col">
+                  {/* Note Names Header Row */}
+                  <div className="mb-1 flex items-center">
+                    <div className="w-11 shrink-0 font-mono text-[10px] font-bold text-cyan-400">
+                      NOTE
+                    </div>
+                    {streamSteps.map((st) => {
+                      const isActive = st.index === activeStepIdx;
+                      return (
+                        <button
+                          key={st.index}
+                          ref={isActive ? activeStepBtnRef : null}
+                          type="button"
+                          onClick={() => auditionStep(st)}
+                          className={`mx-0.5 flex h-6 w-10 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold transition-colors ${
+                            isActive
+                              ? 'bg-amber-400 text-slate-950 shadow-sm'
+                              : 'bg-white/[0.04] text-cyan-300 hover:bg-white/[0.1]'
+                          }`}
+                        >
+                          {st.noteNames.join('+')}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* 6 Guitar Tab Lines */}
+                  <div className="relative rounded-lg border border-slate-800/80 bg-[#0d1018] py-1.5">
+                    {displayStrIndices.map((strIdx) => (
+                      <div key={strIdx} className="relative flex h-6 items-center">
+                        <div className="w-11 shrink-0 text-center font-mono text-[11px] font-bold text-slate-400">
+                          {tuning.labels[strIdx]}
+                        </div>
+                        <div className="pointer-events-none absolute left-11 right-0 top-1/2 h-[1px] -translate-y-1/2 bg-slate-700/60" />
+
+                        {streamSteps.map((st) => {
+                          const fretVal = st.frets[strIdx];
+                          const isActive = st.index === activeStepIdx;
+                          return (
+                            <button
+                              key={st.index}
+                              type="button"
+                              onClick={() => auditionStep(st)}
+                              className={`relative z-10 mx-0.5 flex h-6 w-10 shrink-0 items-center justify-center font-mono text-xs ${
+                                isActive ? 'bg-amber-500/15' : ''
+                              }`}
+                            >
+                              {fretVal !== null ? (
+                                <span
+                                  className={`flex h-5 min-w-[22px] items-center justify-center rounded px-1 font-bold ${
+                                    isActive
+                                      ? 'bg-cyan-400 text-slate-950 scale-110 shadow'
+                                      : 'bg-[#0d1018] text-amber-300'
+                                  }`}
+                                >
+                                  {fretVal}
+                                </span>
+                              ) : (
+                                <span className="text-slate-700">·</span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -532,8 +676,8 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
             {/* Convert & Send to Tab Editor CTA */}
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-3.5">
               <div className="text-xs text-slate-300">
-                <strong className="text-cyan-300">Want to edit or slow-drill this as a 6-string tab?</strong>{' '}
-                Convert the streamed MIDI notes automatically onto {tuning.name} and open it in your Coach Tab Studio.
+                <strong className="text-cyan-300">Want to edit or save this as a custom lesson?</strong>{' '}
+                Send these mapped 6-string tab columns directly into your Coach Tab Studio.
               </div>
               <button
                 type="button"

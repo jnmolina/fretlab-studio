@@ -9,6 +9,8 @@ import {
   Search,
   Command,
   Columns,
+  Dices,
+  FileMusic,
 } from 'lucide-react';
 import { CHROMATIC_FLAT, CHROMATIC_SHARP, TUNINGS, TuningId } from './lib/theory';
 import { GuitarTone } from './lib/audio';
@@ -21,12 +23,17 @@ import { TheoryView } from './components/TheoryView';
 import { ProgressionsView } from './components/ProgressionsView';
 import { PracticeView } from './components/PracticeView';
 import { SearchAssistantModal } from './components/SearchAssistantModal';
+import { RandomPracticeModal } from './components/RandomPracticeModal';
+import { ClasstabMidiView } from './components/ClasstabMidiView';
+import { RandomChallenge } from './lib/randomizer';
+import { TabLesson } from './lib/tabStore';
 
 export type MainTabId =
   | 'home'
   | 'scales'
   | 'chords'
   | 'theory_prog'
+  | 'classtab'
   | 'roadmap';
 
 export type LayoutVariant = 'A' | 'B' | 'C' | 'D';
@@ -37,11 +44,12 @@ const TABS: {
   shortLabel: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: 'home', label: 'Coach & Tab Studio', shortLabel: 'Coach', icon: Home },
-  { id: 'scales', label: 'Scales & Modes', shortLabel: 'Scales', icon: Music },
-  { id: 'chords', label: 'Chords & Voicings', shortLabel: 'Chords', icon: Grid },
-  { id: 'theory_prog', label: 'Progressions & Circle', shortLabel: 'Harmony', icon: Compass },
-  { id: 'roadmap', label: '12-Step Roadmap & Ear Lab', shortLabel: 'Roadmap', icon: BookOpen },
+  { id: 'home', label: 'Coach & Tab', shortLabel: 'Coach', icon: Home },
+  { id: 'scales', label: 'Scales', shortLabel: 'Scales', icon: Music },
+  { id: 'chords', label: 'Chords', shortLabel: 'Chords', icon: Grid },
+  { id: 'theory_prog', label: 'Progressions', shortLabel: 'Harmony', icon: Compass },
+  { id: 'classtab', label: 'Classtab & MIDI', shortLabel: 'MIDI Tabs', icon: FileMusic },
+  { id: 'roadmap', label: 'Roadmap & Ear', shortLabel: 'Roadmap', icon: BookOpen },
 ];
 
 const TONE_OPTIONS: { id: GuitarTone; label: string }[] = [
@@ -54,12 +62,13 @@ const TONE_OPTIONS: { id: GuitarTone; label: string }[] = [
 
 export function App() {
   const [activeTab, setActiveTab] = useState<MainTabId>('home');
-  // Global Views support C's Bento Side-by-Side Split OR Single Focus!
   const [theoryBentoSplit, setTheoryBentoSplit] = useState<boolean>(true);
   const [theorySubTab, setTheorySubTab] = useState<'progressions' | 'circle'>('progressions');
   const [roadmapBentoSplit, setRoadmapBentoSplit] = useState<boolean>(true);
   const [roadmapSubTab, setRoadmapSubTab] = useState<'plan' | 'ear'>('plan');
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
+  const [isRandomOpen, setIsRandomOpen] = useState<boolean>(false);
+  const [externalLessonToLoad, setExternalLessonToLoad] = useState<TabLesson | null>(null);
 
   const [tone, setTone] = useState<GuitarTone>('classical');
   const [tuningId, setTuningId] = useState<TuningId>('standard');
@@ -95,11 +104,36 @@ export function App() {
     setGrooveId(preset.grooveId);
   };
 
+  const handleLaunchRandomChallenge = (challenge: RandomChallenge) => {
+    setTone(challenge.tone);
+    setTuningId(challenge.tuningId);
+    setRootPc(challenge.rootPc);
+    setGrooveId(challenge.grooveId);
+    setBpm(challenge.bpm);
+
+    if (challenge.kind === 'scale') {
+      setActiveTab('scales');
+    } else if (challenge.kind === 'progression') {
+      setActiveTab('theory_prog');
+      setTheorySubTab('progressions');
+    } else if (challenge.kind === 'riff' && challenge.tabLesson) {
+      setExternalLessonToLoad({ ...challenge.tabLesson });
+      setActiveTab('home');
+    } else if (challenge.kind === 'melody') {
+      setActiveTab('classtab');
+    }
+  };
+
+  const handleImportMidiToTabEditor = (lesson: TabLesson) => {
+    setExternalLessonToLoad(lesson);
+    setActiveTab('home');
+  };
+
   return (
     <div className="min-h-screen bg-[#07080d] pb-20 text-slate-100 selection:bg-cyan-500/30 sm:pb-10">
       <div className="pointer-events-none fixed inset-x-0 -top-44 z-0 mx-auto h-80 max-w-5xl rounded-full bg-gradient-to-r from-amber-500/10 via-cyan-500/12 to-indigo-500/10 blur-3xl" />
 
-      {/* 1. GLOBAL BENTO COCKPIT HEADER (Navbar Gallery Glass Bar + Musical Control Ribbon) */}
+      {/* 1. GLOBAL BENTO COCKPIT HEADER */}
       <div className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#0a0c14]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1460px] flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 sm:px-5">
           {/* Brand + Global View Switcher */}
@@ -126,7 +160,7 @@ export function App() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+                    className={`flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold transition-all ${
                       active
                         ? 'bg-gradient-to-r from-cyan-400 to-amber-400 text-slate-950 shadow-md'
                         : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100'
@@ -140,18 +174,26 @@ export function App() {
             </nav>
           </div>
 
-          {/* Right: Omnibox Search & AI Trigger */}
+          {/* Right: Random Practice Button + Search / Ask AI */}
           <div className="flex items-center gap-2">
             <button
               type="button"
+              onClick={() => setIsRandomOpen(true)}
+              className="flex items-center gap-1.5 rounded-xl border border-amber-500/50 bg-amber-500/15 px-3 py-1.5 text-xs font-extrabold text-amber-200 shadow-sm transition-all hover:bg-amber-500 hover:text-slate-950"
+              title="Roll a random scale, riff, chord progression, or melody to practice"
+            >
+              <Dices className="h-4 w-4" />
+              <span>Random</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="group flex items-center gap-2.5 rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-3.5 py-1.5 text-xs text-cyan-100 transition-all hover:border-cyan-400 hover:bg-cyan-500/20"
+              className="group flex items-center gap-2 rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-3 py-1.5 text-xs text-cyan-100 transition-all hover:border-cyan-400 hover:bg-cyan-500/20"
             >
               <Search className="h-3.5 w-3.5 text-cyan-400" />
-              <span className="hidden md:inline">
-                Search tabs, scales, chords, or ask AI Coach...
-              </span>
-              <span className="md:hidden font-semibold">Search / Ask AI</span>
+              <span className="hidden lg:inline">Search or ask AI...</span>
+              <span className="lg:hidden font-semibold">Search / AI</span>
               <kbd className="hidden items-center gap-0.5 rounded border border-white/10 bg-slate-950/80 px-1.5 py-0.5 font-mono text-[10px] text-cyan-300 sm:inline-flex">
                 <Command className="h-2.5 w-2.5" />K
               </kbd>
@@ -159,7 +201,7 @@ export function App() {
           </div>
         </div>
 
-        {/* Dynamic Musical Control Ribbon (1-Tap Key Wheel + 1-Tap Tone Pills + Tuning + Global Backing when outside Home) */}
+        {/* Dynamic Musical Control Ribbon */}
         <div className="border-t border-white/[0.05] bg-[#0d1019]/90">
           <div className="mx-auto flex max-w-[1460px] flex-wrap items-center justify-between gap-2.5 px-3 py-1.5 sm:px-5">
             {/* 1-Tap Chromatic Root Key Wheel */}
@@ -186,7 +228,7 @@ export function App() {
               })}
             </div>
 
-            {/* 1-Tap Tone Pills + Tuning + Inline Backing Bar on Global Views */}
+            {/* 1-Tap Tone Pills + Tuning + Global Backing Bar */}
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-1 rounded-xl border border-white/[0.07] bg-[#07080d] p-0.5">
                 {TONE_OPTIONS.map((t) => {
@@ -223,8 +265,7 @@ export function App() {
                 </select>
               </div>
 
-              {/* When viewing Scales, Chords, Harmony, or Roadmap, dock the Drum+Bass bar right in the global ribbon */}
-              {activeTab !== 'home' && (
+              {activeTab !== 'home' && activeTab !== 'classtab' && (
                 <BackingTrackBar
                   rootPc={rootPc}
                   preferFlat={preferFlat}
@@ -241,7 +282,6 @@ export function App() {
 
       {/* 2. MAIN WORKSPACE */}
       <main className="relative z-10 mx-auto max-w-[1460px] px-3 py-4 sm:px-5">
-        {/* HOME: Anchored on D's Coach Flow + C's Collapsible Bento Side Inspector */}
         {activeTab === 'home' && (
           <HomeGuidedView
             tuning={tuning}
@@ -254,10 +294,10 @@ export function App() {
             setRootPc={setRootPc}
             setGrooveId={setGrooveId}
             setBpm={setBpm}
+            externalLessonToLoad={externalLessonToLoad}
           />
         )}
 
-        {/* GLOBAL VIEW: SCALES & MODES */}
         {activeTab === 'scales' && (
           <ScalesView
             tuning={tuning}
@@ -269,7 +309,6 @@ export function App() {
           />
         )}
 
-        {/* GLOBAL VIEW: CHORDS & VOICINGS */}
         {activeTab === 'chords' && (
           <ChordsView
             tuning={tuning}
@@ -280,7 +319,16 @@ export function App() {
           />
         )}
 
-        {/* GLOBAL VIEW: PROGRESSIONS & CIRCLE OF FIFTHS (With C-Style Bento Cockpit Split Option) */}
+        {activeTab === 'classtab' && (
+          <ClasstabMidiView
+            tuning={tuning}
+            tone={tone}
+            rootPc={rootPc}
+            preferFlat={preferFlat}
+            onImportMidiToTabEditor={handleImportMidiToTabEditor}
+          />
+        )}
+
         {activeTab === 'theory_prog' && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/[0.08] bg-[#0e111a] px-4 py-2.5">
@@ -362,7 +410,6 @@ export function App() {
           </div>
         )}
 
-        {/* GLOBAL VIEW: 12-STEP ROADMAP & EAR LAB (With C-Style Bento Cockpit Split Option) */}
         {activeTab === 'roadmap' && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/[0.08] bg-[#0e111a] px-4 py-2.5">
@@ -453,7 +500,7 @@ export function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-white/10 bg-[#07080d]/95 px-2 py-1.5 backdrop-blur-md sm:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-white/10 bg-[#07080d]/95 px-1 py-1.5 backdrop-blur-md sm:hidden">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -462,7 +509,7 @@ export function App() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex flex-col items-center gap-0.5 rounded-lg px-2.5 py-1 text-[10px] font-semibold transition-colors ${
+              className={`flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 text-[10px] font-semibold transition-colors ${
                 active ? 'text-cyan-400' : 'text-slate-400'
               }`}
             >
@@ -472,6 +519,14 @@ export function App() {
           );
         })}
       </nav>
+
+      {/* Random Practice Generator Modal */}
+      <RandomPracticeModal
+        isOpen={isRandomOpen}
+        onClose={() => setIsRandomOpen(false)}
+        tone={tone}
+        onLaunchChallenge={handleLaunchRandomChallenge}
+      />
 
       {/* Search Command Palette + AI Guitar Coach Modal */}
       <SearchAssistantModal

@@ -51,6 +51,7 @@ interface HomeGuidedViewProps {
   setRootPc: (pc: number) => void;
   setGrooveId: (g: GrooveId) => void;
   setBpm: (b: number) => void;
+  externalLessonToLoad?: TabLesson | null;
 }
 
 const STAGES: {
@@ -108,6 +109,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
   setRootPc,
   setGrooveId,
   setBpm,
+  externalLessonToLoad = null,
 }) => {
   const [activeStage, setActiveStage] = useState<LessonStage>('warmups');
   const [customLessons, setCustomLessons] = useState<TabLesson[]>(() =>
@@ -148,6 +150,27 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
   useEffect(() => {
     localStorage.setItem('fretlab_done_lessons_v2', JSON.stringify(doneIds));
   }, [doneIds]);
+
+  // Load any lesson launched from the Random Generator or Classtab MIDI Importer
+  useEffect(() => {
+    if (!externalLessonToLoad) return;
+    if (externalLessonToLoad.isCustom) {
+      setCustomLessons((prev) => {
+        const exists = prev.some((p) => p.id === externalLessonToLoad.id);
+        const next = exists
+          ? prev.map((p) => (p.id === externalLessonToLoad.id ? externalLessonToLoad : p))
+          : [externalLessonToLoad, ...prev];
+        saveCustomLessons(next);
+        return next;
+      });
+    }
+    setActiveStage(externalLessonToLoad.stage);
+    setSelectedLessonId(externalLessonToLoad.id);
+    setTone(externalLessonToLoad.tone);
+    setRootPc(externalLessonToLoad.rootPc);
+    setGrooveId(externalLessonToLoad.grooveId);
+    setBpm(externalLessonToLoad.bpm);
+  }, [externalLessonToLoad]);
 
   const allLessons = [...BUILTIN_TAB_LESSONS, ...customLessons];
 

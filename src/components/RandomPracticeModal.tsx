@@ -118,8 +118,7 @@ export const RandomPracticeModal: React.FC<RandomPracticeModalProps> = ({
                 type="button"
                 onClick={() => handleRoll(f.id)}
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
- active
- ? 'bg-neutral-100 text-neutral-950 shadow-sm'
+ active ? 'bg-blue-600 text-white'
  : 'border border-white/[0.08] bg-white/[0.03] text-neutral-300 hover:border-white/20'
  }`}
               >
@@ -170,7 +169,7 @@ export const RandomPracticeModal: React.FC<RandomPracticeModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleRoll(filter)}
-                className="flex items-center gap-1.5 rounded-xl border border-neutral-600 bg-neutral-800 px-4 py-2 text-xs font-bold text-neutral-200 transition-all hover:bg-white hover:text-neutral-950"
+                className="flex items-center gap-1.5 rounded-xl border border-blue-500/60 bg-blue-600/20 px-4 py-2 text-xs font-bold text-blue-200 transition-all hover:bg-blue-600 hover:text-white"
               >
                 <Dices className="h-4 w-4" />
                 <span>Roll Again</span>
@@ -192,7 +191,7 @@ export const RandomPracticeModal: React.FC<RandomPracticeModalProps> = ({
                 onLaunchChallenge(challenge);
                 onClose();
               }}
-              className="flex items-center gap-1.5 rounded-xl bg-neutral-100 px-4 py-2 text-xs font-extrabold text-neutral-950 shadow-lg transition-all hover:brightness-110"
+              className="flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-xs font-extrabold text-neutral-950 transition-all hover:bg-yellow-300"
             >
               <span>Load &amp; Practice Now</span>
               <ArrowRight className="h-4 w-4" />

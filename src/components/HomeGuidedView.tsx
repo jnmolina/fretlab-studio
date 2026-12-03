@@ -354,7 +354,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
               {activeTelemetry.map((t, i) => (
                 <span
                   key={i}
-                  className="rounded-lg border border-neutral-600 bg-neutral-800 px-2.5 py-0.5 font-mono text-xs font-bold text-neutral-200"
+                  className="rounded-lg border border-yellow-400/50 bg-yellow-400/15 px-2.5 py-0.5 font-mono text-xs font-bold text-yellow-300"
                 >
                   Target: {t.note} (Degree {t.interval}) · Str {t.strNum} Fret {t.fret}
                 </span>
@@ -539,8 +539,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
               type="button"
               onClick={() => toggleDone(activeLesson.id)}
               className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all ${
- isCurrentDone
- ? 'border-neutral-600 bg-neutral-800 text-neutral-200'
+ isCurrentDone ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300'
  : 'border-white/15 bg-white/[0.05] text-neutral-200 hover:border-neutral-600'
  }`}
             >
@@ -551,7 +550,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
             <button
               type="button"
               onClick={() => setBpm(Math.min(220, bpm + 5))}
-              className="flex items-center gap-1.5 rounded-xl border border-neutral-600 bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-all hover:bg-white hover:text-neutral-950"
+              className="flex items-center gap-1.5 rounded-xl border border-blue-500/60 bg-blue-600/20 px-3 py-1.5 text-xs font-bold text-blue-200 transition-all hover:bg-blue-600 hover:text-white"
               title="Bump tempo up by +5 BPM for progressive speed training"
             >
               <TrendingUp className="h-3.5 w-3.5" />
@@ -574,8 +573,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
                   type="button"
                   onClick={() => setCoachViewMode(vm.id)}
                   className={`rounded-lg px-2 py-1 text-[11px] font-bold transition-all ${
- coachViewMode === vm.id
- ? 'bg-neutral-100 text-neutral-950'
+ coachViewMode === vm.id ? 'bg-blue-600 text-white'
  : 'text-neutral-400 hover:text-neutral-200'
  }`}
                 >
@@ -587,7 +585,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
             <button
               type="button"
               onClick={() => handleStepLesson(1)}
-              className="flex items-center gap-1 rounded-xl bg-neutral-100 px-3.5 py-2 text-xs font-bold text-neutral-950 shadow-lg hover:bg-white"
+              className="flex items-center gap-1 rounded-xl bg-yellow-400 px-3.5 py-2 text-xs font-extrabold text-neutral-950 hover:bg-yellow-300"
             >
               <span>Next Lesson</span>
               <ChevronRight className="h-4 w-4" />
@@ -629,8 +627,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
                   setPreviewVoicingId(null);
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold transition-all ${
- bentoLens === 'lessons'
- ? 'bg-neutral-100 text-neutral-950 shadow-sm'
+ bentoLens === 'lessons' ? 'bg-blue-600 text-white'
  : 'text-neutral-400 hover:text-neutral-200'
  }`}
               >
@@ -641,8 +638,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
                 type="button"
                 onClick={() => setBentoLens('chords')}
                 className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold transition-all ${
- bentoLens === 'chords'
- ? 'bg-neutral-100 text-neutral-950 shadow-sm'
+ bentoLens === 'chords' ? 'bg-blue-600 text-white'
  : 'text-neutral-400 hover:text-neutral-200'
  }`}
               >
@@ -656,8 +652,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
                   setPreviewVoicingId(null);
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold transition-all ${
- bentoLens === 'scales'
- ? 'bg-neutral-100 text-neutral-950 shadow-sm'
+ bentoLens === 'scales' ? 'bg-blue-600 text-white'
  : 'text-neutral-400 hover:text-neutral-200'
  }`}
               >
@@ -689,8 +684,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
                           key={item.id}
                           onClick={() => handleSelectLesson(item)}
                           className={`cursor-pointer rounded-xl border p-2.5 transition-all ${
- isSelected
- ? 'border-neutral-600 bg-neutral-800'
+ isSelected ? 'border-blue-500 bg-blue-600/15'
  : 'border-white/[0.05] bg-[#0a0a0a]/90 hover:border-white/15'
  }`}
                         >
@@ -701,7 +695,7 @@ export const HomeGuidedView: React.FC<HomeGuidedViewProps> = ({
                               className="mt-0.5 text-neutral-500 hover:text-white"
                             >
                               {isDone ? (
-                                <CheckCircle2 className="h-4 w-4 text-neutral-200" />
+                                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                               ) : (
                                 <Circle className="h-4 w-4" />
                               )}

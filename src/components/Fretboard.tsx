@@ -216,10 +216,10 @@ export const Fretboard: React.FC<FretboardProps> = ({
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
           <div className="flex flex-wrap items-center gap-4">
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 rounded-full bg-neutral-100" /> Root (1)
+              <span className="inline-block h-3 w-3 rounded-full bg-yellow-400" /> Root (1)
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 rounded-full bg-neutral-400" /> Characteristic Color / Chord Tone
+              <span className="inline-block h-3 w-3 rounded-full bg-blue-500" /> Active / Chord / Color Tone
             </span>
             <span className="flex items-center gap-1.5">
               <span className="inline-block h-3 w-3 rounded-full border border-neutral-600 bg-neutral-800" /> Scale Tone

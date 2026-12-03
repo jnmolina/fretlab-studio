@@ -327,7 +327,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
             href="https://www.classtab.org/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex shrink-0 items-center gap-1.5 rounded-xl bg-neutral-100 px-4 py-2 text-xs font-extrabold text-neutral-950 shadow-md hover:bg-white"
+            className="flex shrink-0 items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-xs font-extrabold text-neutral-950 hover:bg-yellow-300"
           >
             <span>Open Classtab.org</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -438,8 +438,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
                     key={piece.id}
                     onClick={() => selectBuiltInPiece(piece)}
                     className={`cursor-pointer rounded-xl border p-3 transition-all ${
- active
- ? 'border-neutral-600 bg-neutral-800'
+ active ? 'border-blue-500 bg-blue-600/15'
  : 'border-white/[0.06] bg-[#0a0a0a] hover:border-white/20'
  }`}
                   >
@@ -527,8 +526,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
                         if (isPlaying) stopStream();
                       }}
                       className={`rounded-lg px-2 py-1 font-mono text-[11px] font-bold ${
- speed === sp
- ? 'bg-neutral-100 text-neutral-950'
+ speed === sp ? 'bg-blue-600 text-white'
  : 'text-neutral-400 hover:text-neutral-200'
  }`}
                     >
@@ -564,7 +562,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
                   {currentStep?.noteNames.map((n, i) => (
                     <span
                       key={i}
-                      className="rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs font-extrabold text-neutral-950"
+                      className="rounded-md bg-yellow-400 px-2 py-0.5 font-mono text-xs font-extrabold text-neutral-950"
                     >
                       {n}
                     </span>
@@ -606,9 +604,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
                           type="button"
                           onClick={() => auditionStep(st)}
                           className={`mx-0.5 flex h-6 w-10 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold transition-colors ${
- isActive
- ? 'bg-neutral-100 text-neutral-950 shadow-sm'
- : 'bg-white/[0.04] text-neutral-200 hover:bg-white/[0.1]'
+ isActive ? 'bg-yellow-400 text-neutral-950' : 'bg-white/[0.04] text-blue-300 hover:bg-white/[0.1]'
  }`}
                         >
                           {st.noteNames.join('+')}
@@ -641,9 +637,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
                               {fretVal !== null ? (
                                 <span
                                   className={`flex h-5 min-w-[22px] items-center justify-center rounded px-1 font-bold ${
- isActive
- ? 'bg-neutral-100 text-neutral-950 scale-110 shadow'
- : 'bg-[#141414] text-neutral-200'
+ isActive ? 'bg-yellow-400 text-neutral-950 scale-110' : 'bg-[#141414] text-blue-400'
  }`}
                                 >
                                   {fretVal}
@@ -682,7 +676,7 @@ export const ClasstabMidiView: React.FC<ClasstabMidiViewProps> = ({
               <button
                 type="button"
                 onClick={handleImportToEditor}
-                className="flex shrink-0 items-center gap-1.5 rounded-xl bg-neutral-100 px-4 py-2 text-xs font-extrabold text-neutral-950 hover:bg-white"
+                className="flex shrink-0 items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-blue-500"
               >
                 {importedToast ? (
                   <>

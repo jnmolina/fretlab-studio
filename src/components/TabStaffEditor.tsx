@@ -289,8 +289,7 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
                 type="button"
                 onClick={() => setSpeedMultiplier(mult)}
                 className={`rounded-lg px-2 py-1 font-mono text-[11px] font-semibold transition-all ${
- speedMultiplier === mult
- ? 'bg-neutral-100 text-neutral-950'
+ speedMultiplier === mult ? 'bg-blue-600 text-white'
  : 'text-neutral-400 hover:text-neutral-200'
  }`}
                 title="Speed Trainer Tempo Multiplier"
@@ -398,16 +397,16 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
                         }}
                         className={`relative z-10 flex h-7 flex-1 items-center justify-center font-mono text-xs transition-all focus:outline-none ${
  isBarStart ? 'border-l border-neutral-700/80' : ''
- } ${isPlayhead ? 'bg-neutral-800' : ''}`}
+ } ${isPlayhead ? 'bg-yellow-400/15' : ''}`}
                       >
                         <span
                           className={`flex h-6 min-w-[24px] items-center justify-center rounded px-1 font-mono text-xs transition-all ${
  isSelected
- ? 'border-2 border-neutral-600 bg-neutral-800 font-bold text-neutral-200 shadow-sm'
+ ? 'border-2 border-yellow-400 bg-yellow-400/20 font-bold text-yellow-200'
  : fretVal !== null
  ? isPlayhead
- ? 'bg-neutral-100 font-bold text-neutral-950 scale-110'
- : 'bg-[#141414] font-bold text-neutral-200'
+ ? 'bg-yellow-400 font-bold text-neutral-950 scale-110'
+ : 'bg-[#141414] font-bold text-blue-400'
  : 'text-transparent hover:bg-neutral-800/60 hover:text-neutral-500'
  }`}
                         >
@@ -490,8 +489,7 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
                 type="button"
                 onClick={() => setColumnRh(selectedCell.colIdx, marker)}
                 className={`rounded-md border px-2 py-1 font-mono text-[11px] font-semibold transition-all ${
- columns[selectedCell.colIdx]?.rh === marker
- ? 'border-neutral-600 bg-neutral-800 text-neutral-200'
+ columns[selectedCell.colIdx]?.rh === marker ? 'border-blue-500 bg-blue-600/25 text-blue-200'
  : 'border-neutral-800 bg-neutral-950 text-neutral-400 hover:text-neutral-200'
  }`}
               >
@@ -566,7 +564,7 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
           <button
             type="button"
             onClick={handleSaveCustom}
-            className="flex items-center gap-1.5 rounded-lg bg-neutral-100 px-4 py-1.5 text-xs font-bold text-neutral-950 hover:bg-white"
+            className="flex items-center gap-1.5 rounded-lg bg-yellow-400 px-4 py-1.5 text-xs font-bold text-neutral-950 hover:bg-yellow-300"
           >
             {savedToast ? <Check className="h-3.5 w-3.5" /> : <Save className="h-3.5 w-3.5" />}
             <span>{savedToast ? 'Saved to Custom Lessons!' : 'Save as Custom Lesson'}</span>

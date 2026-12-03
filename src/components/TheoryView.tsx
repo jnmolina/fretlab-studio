@@ -8,6 +8,7 @@ interface TheoryViewProps {
   rootPc: number;
   setRootPc: (pc: number) => void;
   setPreferFlat: (v: boolean) => void;
+  compact?: boolean;
 }
 
 const MAJOR_SCALE_SEMIS = [0, 2, 4, 5, 7, 9, 11];
@@ -19,6 +20,7 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
   rootPc,
   setRootPc,
   setPreferFlat,
+  compact = false,
 }) => {
   const [selectedIndex, setSelectedIndex] = useState<number>(() => {
     const idx = CIRCLE_OF_FIFTHS.findIndex((k) => k.pc === rootPc);
@@ -48,39 +50,42 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
     );
   };
 
-  // Secondary dominants in this key
   const secondaryDominants = [
     { label: 'V/ii', targetDegree: 1, desc: 'Resolves to ii (m7)' },
     { label: 'V/iii', targetDegree: 2, desc: 'Resolves to iii (m7)' },
     { label: 'V/IV', targetDegree: 3, desc: 'Resolves to IV (maj7)' },
     { label: 'V/V', targetDegree: 4, desc: 'Resolves to V7' },
-    { label: 'V/vi', targetDegree: 5, desc: 'Classic Polyphia III7#9 → vi!' },
+    { label: 'V/vi', targetDegree: 5, desc: 'Resolves to vi (III7#9 → vi)' },
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* Interactive Circle of Fifths */}
-        <div className="flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-[#141414] p-6 lg:col-span-5">
-          <div className="mb-4 flex w-full items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-semibold text-neutral-200">
-              <Compass className="h-4 w-4" />
+    <div className="space-y-5">
+      <div className={compact ? 'space-y-5' : 'grid gap-6 lg:grid-cols-12'}>
+        {/* Interactive Circle of Fifths — always full-sized & clearly readable */}
+        <div
+          className={`flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-[#141414] p-5 ${
+            compact ? '' : 'lg:col-span-5'
+          }`}
+        >
+          <div className="mb-3 flex w-full items-center justify-between">
+            <div className="flex items-center gap-2 text-sm font-bold text-neutral-100">
+              <Compass className="h-4 w-4 text-yellow-400" />
               <span>Interactive Circle of Fifths</span>
             </div>
-            <span className="font-mono text-xs text-neutral-400">
+            <span className="rounded-md bg-neutral-800 px-2 py-0.5 font-mono text-xs font-semibold text-yellow-300">
               {activeKey.major} / {activeKey.minor} ({activeKey.accidentals})
             </span>
           </div>
 
-          <svg viewBox="0 0 320 320" className="w-full max-w-[300px] select-none">
+          <svg viewBox="0 0 340 340" className="w-full max-w-[330px] select-none">
             {CIRCLE_OF_FIFTHS.map((k, i) => {
               const angle = (i * 30 - 90) * (Math.PI / 180);
-              const outerR = 122;
-              const innerR = 76;
-              const ox = 160 + outerR * Math.cos(angle);
-              const oy = 160 + outerR * Math.sin(angle);
-              const ix = 160 + innerR * Math.cos(angle);
-              const iy = 160 + innerR * Math.sin(angle);
+              const outerR = 132;
+              const innerR = 82;
+              const ox = 170 + outerR * Math.cos(angle);
+              const oy = 170 + outerR * Math.sin(angle);
+              const ix = 170 + innerR * Math.cos(angle);
+              const iy = 170 + innerR * Math.sin(angle);
               const isSelected = i === selectedIndex;
 
               return (
@@ -92,20 +97,20 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
                   <circle
                     cx={ox}
                     cy={oy}
-                    r={22}
-                    className={`transition-all ${
- isSelected
- ? 'fill-neutral-100 stroke-neutral-400 stroke-2'
- : 'fill-neutral-900 stroke-neutral-700 group-hover:fill-neutral-800'
- }`}
+                    r={24}
+                    className={`transition-colors ${
+                      isSelected
+                        ? 'fill-yellow-400 stroke-yellow-200 stroke-2'
+                        : 'fill-neutral-900 stroke-neutral-700 group-hover:fill-neutral-800'
+                    }`}
                   />
                   <text
                     x={ox}
-                    y={oy + 4}
+                    y={oy + 4.5}
                     textAnchor="middle"
                     className={`font-mono text-xs font-bold ${
- isSelected ? 'fill-neutral-950' : 'fill-neutral-200'
- }`}
+                      isSelected ? 'fill-neutral-950' : 'fill-neutral-200'
+                    }`}
                   >
                     {k.major}
                   </text>
@@ -113,48 +118,64 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
                   <circle
                     cx={ix}
                     cy={iy}
-                    r={16}
-                    className={`transition-all ${
- isSelected
- ? 'fill-neutral-300 stroke-neutral-400 stroke-2'
- : 'fill-neutral-950 stroke-neutral-800 group-hover:fill-neutral-800'
- }`}
+                    r={18}
+                    className={`transition-colors ${
+                      isSelected
+                        ? 'fill-blue-600 stroke-blue-300 stroke-2'
+                        : 'fill-neutral-950 stroke-neutral-800 group-hover:fill-neutral-800'
+                    }`}
                   />
                   <text
                     x={ix}
                     y={iy + 3.5}
                     textAnchor="middle"
                     className={`font-mono text-[10px] font-semibold ${
- isSelected ? 'fill-neutral-950' : 'fill-neutral-400'
- }`}
+                      isSelected ? 'fill-white' : 'fill-neutral-400'
+                    }`}
                   >
                     {k.minor}
                   </text>
                 </g>
               );
             })}
-            <circle cx="160" cy="160" r="42" className="fill-[#0a0a0a] stroke-neutral-800" />
-            <text x="160" y="156" textAnchor="middle" className="fill-neutral-100 font-mono text-lg font-bold">
+            <circle cx="170" cy="170" r="44" className="fill-[#0a0a0a] stroke-neutral-700" />
+            <text
+              x="170"
+              y="165"
+              textAnchor="middle"
+              className="fill-yellow-400 font-mono text-xl font-bold"
+            >
               {activeKey.major}
             </text>
-            <text x="160" y="174" textAnchor="middle" className="fill-neutral-400 font-mono text-[11px]">
+            <text
+              x="170"
+              y="184"
+              textAnchor="middle"
+              className="fill-neutral-400 font-mono text-[11px]"
+            >
               {activeKey.accidentals === '0' ? 'No # / b' : activeKey.accidentals}
             </text>
           </svg>
         </div>
 
         {/* Harmonic Palette for Selected Key */}
-        <div className="space-y-4 lg:col-span-7">
+        <div className={`space-y-4 ${compact ? '' : 'lg:col-span-7'}`}>
           <div className="rounded-xl border border-neutral-800 bg-[#141414] p-4">
-            <h3 className="text-sm font-semibold text-neutral-100">
+            <h3 className="text-sm font-bold text-neutral-100">
               Diatonic Harmony in {activeKey.major} Major (Relative Minor: {activeKey.minor})
             </h3>
             <p className="mt-1 text-xs text-neutral-400">
               Click any chord to audition its 7th voicing. Adjacent keys on the Circle (
               {CIRCLE_OF_FIFTHS[(selectedIndex + 11) % 12].major} and{' '}
-              {CIRCLE_OF_FIFTHS[(selectedIndex + 1) % 12].major}) share 6 of 7 notes—ideal for smooth modulations.
+              {CIRCLE_OF_FIFTHS[(selectedIndex + 1) % 12].major}) share 6 of 7 notes.
             </p>
-            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+            <div
+              className={`mt-3 grid gap-2 ${
+                compact
+                  ? 'grid-cols-2 sm:grid-cols-4'
+                  : 'grid-cols-2 sm:grid-cols-4 xl:grid-cols-7'
+              }`}
+            >
               {MAJOR_SCALE_SEMIS.map((semi, idx) => {
                 const chordPc = (activeKey.pc + semi) % 12;
                 const name = getNoteName(chordPc, activeKey.preferFlat);
@@ -164,12 +185,12 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
                     key={idx}
                     type="button"
                     onClick={() => playChordQuality(chordPc, qual)}
-                    className="rounded-lg border border-neutral-800 bg-neutral-900 p-2.5 text-left transition-all hover:border-neutral-600 hover:bg-neutral-800"
+                    className="rounded-lg border border-neutral-800 bg-neutral-900 p-2.5 text-left transition-colors hover:border-blue-500 hover:bg-neutral-800"
                   >
                     <div className="font-mono text-[10px] text-neutral-400">{ROMANS[idx]}</div>
-                    <div className="mt-0.5 font-mono text-sm font-bold text-neutral-100">
+                    <div className="mt-0.5 truncate font-mono text-xs font-bold text-neutral-100">
                       {name}
-                      <span className="text-neutral-200">{qual}</span>
+                      <span className="text-yellow-400">{qual}</span>
                     </div>
                   </button>
                 );
@@ -179,31 +200,35 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
 
           {/* Secondary Dominants & Tritone Subs */}
           <div className="rounded-xl border border-neutral-800 bg-[#141414] p-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-neutral-200">
-              <ArrowRightLeft className="h-4 w-4" />
-              <span>Secondary Dominants & Tritone Substitutions</span>
+            <div className="flex items-center gap-2 text-sm font-bold text-neutral-100">
+              <ArrowRightLeft className="h-4 w-4 text-blue-400" />
+              <span>Secondary Dominants &amp; Tritone Substitutions</span>
             </div>
             <p className="mt-1 text-xs text-neutral-400">
-              Move beyond diatonic chords: precede any diatonic target with a Dominant 7th a 5th above it (or a half-step above it for a Tritone Sub).
+              Precede any diatonic target with a Dominant 7th a 5th above it (or a half-step above for a Tritone Sub).
             </p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              className={`mt-3 grid gap-2 ${
+                compact ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
               {secondaryDominants.map((sd) => {
                 const targetPc = (activeKey.pc + MAJOR_SCALE_SEMIS[sd.targetDegree]) % 12;
-                const secDomPc = (targetPc + 7) % 12; // 5th above target
-                const tritonePc = (targetPc + 1) % 12; // bII7 above target
+                const secDomPc = (targetPc + 7) % 12;
+                const tritonePc = (targetPc + 1) % 12;
                 const secDomName = `${getNoteName(secDomPc, activeKey.preferFlat)}7`;
                 const tritoneName = `${getNoteName(tritonePc, true)}7`;
                 return (
                   <div
                     key={sd.label}
-                    className="rounded-lg border border-neutral-800 bg-neutral-900/90 p-2.5 text-xs"
+                    className="rounded-lg border border-neutral-800 bg-neutral-900 p-2.5 text-xs"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono font-bold text-neutral-200">{sd.label}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-bold text-blue-400">{sd.label}</span>
                       <button
                         type="button"
                         onClick={() => playChordQuality(secDomPc, '7')}
-                        className="flex items-center gap-1 rounded bg-neutral-800 px-2 py-0.5 font-mono text-[11px] text-neutral-200 hover:bg-neutral-700"
+                        className="flex shrink-0 items-center gap-1 rounded bg-neutral-800 px-2 py-0.5 font-mono text-[11px] font-bold text-yellow-300 hover:bg-neutral-700"
                       >
                         <Volume2 className="h-3 w-3" /> {secDomName}
                       </button>
@@ -222,17 +247,21 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
 
       {/* Fretboard Geometry & B-String Warp */}
       <div className="rounded-xl border border-neutral-800 bg-[#141414] p-4">
-        <h3 className="text-sm font-semibold text-neutral-200">
+        <h3 className="text-sm font-bold text-neutral-100">
           Fretboard Geometry: Overcoming the B-String Tuning Warp
         </h3>
-        <div className="mt-3 grid gap-4 md:grid-cols-3 text-xs text-neutral-300 leading-relaxed">
-          <div className="rounded-lg border border-neutral-800 bg-neutral-900/70 p-3">
+        <div
+          className={`mt-3 grid gap-3 text-xs leading-relaxed text-neutral-300 ${
+            compact ? 'grid-cols-1' : 'md:grid-cols-3'
+          }`}
+        >
+          <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-3">
             <div className="font-semibold text-neutral-100">1. Why Shapes Shift on String 2</div>
             <p className="mt-1 text-neutral-400">
-              Strings 6→5→4→3 are tuned in Perfect 4ths (5 semitones). Between String 3 (G) and String 2 (B) is a Major 3rd (4 semitones). Any shape crossing from G to B must shift <strong>+1 fret higher</strong> on the B & E strings to preserve the exact interval.
+              Strings 6→5→4→3 are tuned in Perfect 4ths (5 semitones). Between String 3 (G) and String 2 (B) is a Major 3rd (4 semitones). Any shape crossing from G to B shifts <strong>+1 fret higher</strong> on the B &amp; E strings.
             </p>
           </div>
-          <div className="rounded-lg border border-neutral-800 bg-neutral-900/70 p-3">
+          <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-3">
             <div className="font-semibold text-neutral-100">2. Octave Anchor Maps</div>
             <p className="mt-1 text-neutral-400">
               • <strong>6th → 4th / 5th → 3rd:</strong> +2 frets, skip 1 string.<br />
@@ -240,10 +269,10 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
               • <strong>6th → 1st:</strong> Same fret (2 octaves).
             </p>
           </div>
-          <div className="rounded-lg border border-neutral-800 bg-neutral-900/70 p-3">
+          <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-3">
             <div className="font-semibold text-neutral-100">3. Classical vs. Hybrid Navigation</div>
             <p className="mt-1 text-neutral-400">
-              Classical players navigate vertically in 4-fret positions (Segovia/CAGED) to preserve open-string resonance. Polyphia/modern players combine <strong>3NPS horizontal slides</strong> with <strong>string-skipping octaves</strong> for wide vocal leaps.
+              Classical players navigate vertically in 4-fret positions to preserve open-string resonance. Modern hybrid players combine <strong>3NPS horizontal slides</strong> with <strong>string-skipping octaves</strong> for wide leaps.
             </p>
           </div>
         </div>

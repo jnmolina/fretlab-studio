@@ -266,8 +266,7 @@ export const BackingTrackBar: React.FC<BackingTrackBarProps> = ({
         type="button"
         onClick={() => setBassEnabled(!bassEnabled)}
         className={`flex items-center gap-1 rounded-lg border px-2 py-1 font-mono text-[11px] font-semibold transition-all ${
- bassEnabled
- ? 'border-neutral-600 bg-neutral-800 text-neutral-200'
+ bassEnabled ? 'border-blue-500 bg-blue-600/20 text-blue-200'
  : 'border-neutral-800 bg-neutral-950 text-neutral-500'
  }`}
       >
@@ -321,9 +320,7 @@ export const BackingTrackBar: React.FC<BackingTrackBarProps> = ({
               key={bIdx}
               className={`h-2 w-2 rounded-full transition-all ${
  active
- ? i === 0
- ? 'bg-neutral-100 scale-125'
- : 'bg-neutral-100 scale-110'
+ ? i === 0 ? 'bg-yellow-400 scale-125' : 'bg-blue-500 scale-110'
  : 'bg-neutral-700'
  }`}
             />

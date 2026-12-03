@@ -142,7 +142,7 @@ export function App() {
               onClick={() => setActiveTab('home')}
               className="group flex items-center gap-2 text-left focus:outline-none"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-neutral-100 font-mono text-xs font-black text-neutral-950 shadow-md transition-transform group-hover:scale-105">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-yellow-400 font-mono text-xs font-black text-neutral-950 shadow-md transition-transform group-hover:scale-105">
                 FL
               </div>
               <span className="text-sm font-extrabold tracking-tight text-white">
@@ -160,8 +160,7 @@ export function App() {
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
                     className={`flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold transition-all ${
- active
- ? 'bg-neutral-100 text-neutral-950 shadow-md'
+ active ? 'bg-blue-600 text-white'
  : 'text-neutral-400 hover:bg-white/[0.04] hover:text-neutral-100'
  }`}
                   >
@@ -178,7 +177,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setIsRandomOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl border border-neutral-600 bg-neutral-800 px-3 py-1.5 text-xs font-extrabold text-neutral-200 shadow-sm transition-all hover:bg-white hover:text-neutral-950"
+              className="flex items-center gap-1.5 rounded-xl bg-yellow-400 px-3 py-1.5 text-xs font-extrabold text-neutral-950 transition-all hover:bg-yellow-300"
               title="Roll a random scale, riff, chord progression, or melody to practice"
             >
               <Dices className="h-4 w-4" />
@@ -188,12 +187,12 @@ export function App() {
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="group flex items-center gap-2 rounded-xl border border-neutral-600 bg-neutral-800 px-3 py-1.5 text-xs text-neutral-200 transition-all hover:border-neutral-600 hover:bg-neutral-700"
+              className="group flex items-center gap-2 rounded-xl border border-blue-500/60 bg-blue-600/15 px-3 py-1.5 text-xs text-blue-200 transition-all hover:border-blue-400 hover:bg-blue-600/25"
             >
-              <Search className="h-3.5 w-3.5 text-neutral-200" />
+              <Search className="h-3.5 w-3.5 text-blue-400" />
               <span className="hidden lg:inline">Search or ask AI...</span>
               <span className="lg:hidden font-semibold">Search / AI</span>
-              <kbd className="hidden items-center gap-0.5 rounded border border-white/10 bg-neutral-950/80 px-1.5 py-0.5 font-mono text-[10px] text-neutral-200 sm:inline-flex">
+              <kbd className="hidden items-center gap-0.5 rounded border border-blue-500/30 bg-neutral-950 px-1.5 py-0.5 font-mono text-[10px] text-blue-300 sm:inline-flex">
                 <Command className="h-2.5 w-2.5" />K
               </kbd>
             </button>
@@ -238,8 +237,7 @@ export function App() {
                       type="button"
                       onClick={() => setTone(t.id)}
                       className={`rounded-lg px-2 py-0.5 text-[11px] font-bold transition-all ${
- active
- ? 'bg-neutral-100 text-neutral-950 shadow-sm'
+ active ? 'bg-blue-600 text-white'
  : 'text-neutral-400 hover:text-neutral-200'
  }`}
                     >
@@ -366,8 +364,7 @@ export function App() {
                 type="button"
                 onClick={() => setTheoryBentoSplit(!theoryBentoSplit)}
                 className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all ${
- theoryBentoSplit
- ? 'border-neutral-600 bg-neutral-800 text-neutral-200'
+ theoryBentoSplit ? 'border-blue-500 bg-blue-600/20 text-blue-200'
  : 'border-white/10 bg-[#0a0a0a] text-neutral-400'
  }`}
               >
@@ -378,14 +375,14 @@ export function App() {
 
             {theoryBentoSplit ? (
               <div className="grid gap-5 xl:grid-cols-12">
-                <div className="rounded-2xl border border-white/[0.08] bg-[#141414]/80 p-4 xl:col-span-7">
-                  <div className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-200">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#141414]/80 p-4 xl:col-span-6">
+                  <div className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-yellow-400">
                     Chord Progressions &amp; Target Scale Sequencer
                   </div>
                   <ProgressionsView tuning={tuning} tone={tone} />
                 </div>
-                <div className="rounded-2xl border border-white/[0.08] bg-[#141414]/80 p-4 xl:col-span-5">
-                  <div className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-200">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#141414]/80 p-4 xl:col-span-6">
+                  <div className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-blue-400">
                     Circle of Fifths &amp; Secondary Dominants
                   </div>
                   <TheoryView
@@ -393,6 +390,7 @@ export function App() {
                     rootPc={rootPc}
                     setRootPc={setRootPc}
                     setPreferFlat={setPreferFlat}
+                    compact={true}
                   />
                 </div>
               </div>
@@ -447,8 +445,7 @@ export function App() {
                 type="button"
                 onClick={() => setRoadmapBentoSplit(!roadmapBentoSplit)}
                 className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all ${
- roadmapBentoSplit
- ? 'border-neutral-600 bg-neutral-800 text-neutral-200'
+ roadmapBentoSplit ? 'border-blue-500 bg-blue-600/20 text-blue-200'
  : 'border-white/10 bg-[#0a0a0a] text-neutral-400'
  }`}
               >
@@ -509,7 +506,7 @@ export function App() {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={`flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 text-[10px] font-semibold transition-colors ${
- active ? 'text-neutral-200' : 'text-neutral-400'
+ active ? 'text-yellow-400' : 'text-neutral-400'
  }`}
             >
               <Icon className="h-4 w-4" />

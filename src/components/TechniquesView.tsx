@@ -299,22 +299,22 @@ export const TechniquesView: React.FC<TechniquesViewProps> = ({ tone }) => {
   return (
     <div className="space-y-6">
       {/* Classical -> Hybrid & Band Bridge Banner */}
-      <div className="rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-[#13151c] to-cyan-500/10 p-4">
+      <div className="rounded-xl border border-neutral-600 bg-neutral-900 p-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+            <div className="text-xs font-semibold uppercase tracking-wider text-neutral-200">
               The Classical → Polyphia / Unearth / Deftones / HORSE Bridge
             </div>
-            <p className="mt-1 text-xs text-slate-300">
+            <p className="mt-1 text-xs text-neutral-300">
               Master finger independence, voice separation &amp; harmonic minor on <strong>Classical/Acoustic</strong>, then channel it into <strong>Polyphia</strong> hybrid skips, <strong>Unearth</strong> sweep-tap pedal riffs, <strong>Deftones</strong> shoegaze extensions, and <strong>HORSE the band</strong> 8-bit arpeggios.
             </p>
           </div>
           <div className="flex items-center gap-2 font-mono text-xs">
-            <span className="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-amber-200">
+            <span className="rounded-lg border border-neutral-600 bg-neutral-800 px-2.5 py-1.5 text-neutral-200">
               p · i · m · a
             </span>
-            <ArrowRight className="h-4 w-4 text-slate-400" />
-            <span className="rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1.5 text-cyan-200">
+            <ArrowRight className="h-4 w-4 text-neutral-400" />
+            <span className="rounded-lg border border-neutral-600 bg-neutral-800 px-2.5 py-1.5 text-neutral-200">
               Pick · M · R · Sweep · Tap
             </span>
           </div>
@@ -329,10 +329,10 @@ export const TechniquesView: React.FC<TechniquesViewProps> = ({ tone }) => {
             type="button"
             onClick={() => setTrackFilter(tr)}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-              trackFilter === tr
-                ? 'border border-cyan-500/40 bg-cyan-500/20 text-cyan-300'
-                : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200'
-            }`}
+ trackFilter === tr
+ ? 'border border-neutral-600 bg-neutral-800 text-neutral-200'
+ : 'border border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-neutral-200'
+ }`}
           >
             {tr}
           </button>
@@ -347,61 +347,61 @@ export const TechniquesView: React.FC<TechniquesViewProps> = ({ tone }) => {
             type="button"
             onClick={() => setSelectedId(t.id)}
             className={`rounded-xl border p-3.5 text-left transition-all ${
-              tech.id === t.id
-                ? 'border-amber-500/60 bg-amber-500/10'
-                : 'border-slate-800 bg-[#13151c] hover:border-slate-700'
-            }`}
+ tech.id === t.id
+ ? 'border-neutral-600 bg-neutral-800'
+ : 'border-neutral-800 bg-[#141414] hover:border-neutral-700'
+ }`}
           >
             <div className="flex items-center justify-between font-mono text-[10px] uppercase">
-              <span className="text-cyan-400">{t.track}</span>
-              <span className="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">
+              <span className="text-neutral-200">{t.track}</span>
+              <span className="rounded bg-neutral-800 px-1.5 py-0.5 text-neutral-200">
                 {t.recommendedTone}
               </span>
             </div>
-            <div className="mt-1 text-sm font-semibold text-slate-100">{t.title}</div>
-            <div className="mt-1 text-xs text-slate-400 line-clamp-2">{t.focus}</div>
+            <div className="mt-1 text-sm font-semibold text-neutral-100">{t.title}</div>
+            <div className="mt-1 text-xs text-neutral-400 line-clamp-2">{t.focus}</div>
           </button>
         ))}
       </div>
 
       {/* Interactive Pattern Lab */}
-      <div className="rounded-xl border border-slate-800 bg-[#13151c] p-5 space-y-5">
+      <div className="rounded-xl border border-neutral-800 bg-[#141414] p-5 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="font-mono text-[11px] uppercase text-cyan-400">{tech.track}</span>
-            <h3 className="text-lg font-bold text-slate-100">{tech.title}</h3>
+            <span className="font-mono text-[11px] uppercase text-neutral-200">{tech.track}</span>
+            <h3 className="text-lg font-bold text-neutral-100">{tech.title}</h3>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => setUseRecommendedTone(!useRecommendedTone)}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-xs text-slate-300"
+              className="rounded-lg border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 font-mono text-xs text-neutral-300"
             >
               Tone: {useRecommendedTone ? `Auto (${tech.recommendedTone})` : `Header (${tone})`}
             </button>
 
-            <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs">
-              <span className="text-slate-400">BPM</span>
+            <div className="flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-1.5 text-xs">
+              <span className="text-neutral-400">BPM</span>
               <input
                 type="range"
                 min={50}
                 max={170}
                 value={bpm}
                 onChange={(e) => setBpm(Number(e.target.value))}
-                className="w-24 accent-amber-500"
+                className="w-24 accent-neutral-300"
               />
-              <span className="w-7 font-mono font-semibold text-amber-300">{bpm}</span>
+              <span className="w-7 font-mono font-semibold text-neutral-200">{bpm}</span>
             </div>
 
             <button
               type="button"
               onClick={() => (isPlaying ? stopPattern() : startPattern())}
               className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold ${
-                isPlaying
-                  ? 'bg-rose-500 text-white hover:bg-rose-400'
-                  : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
-              }`}
+ isPlaying
+ ? 'bg-neutral-200 text-neutral-950 hover:bg-white'
+ : 'bg-neutral-100 text-neutral-950 hover:bg-white'
+ }`}
             >
               {isPlaying ? <Square className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               {isPlaying ? 'Stop Pattern' : 'Play Pattern'}
@@ -429,23 +429,23 @@ export const TechniquesView: React.FC<TechniquesViewProps> = ({ tone }) => {
                   );
                 }}
                 className={`rounded-xl border p-2.5 text-center transition-all ${
-                  active
-                    ? 'border-amber-400 bg-amber-500/20 scale-105 shadow-lg shadow-amber-500/15'
-                    : 'border-slate-800 bg-slate-900/90 hover:border-slate-700'
-                }`}
+ active
+ ? 'border-neutral-600 bg-neutral-800 scale-105 shadow-lg '
+ : 'border-neutral-800 bg-neutral-900/90 hover:border-neutral-700'
+ }`}
               >
-                <div className="font-mono text-[10px] text-slate-500">Str {st.stringNum}</div>
-                <div className="my-1 font-mono text-base font-bold text-slate-100">
+                <div className="font-mono text-[10px] text-neutral-500">Str {st.stringNum}</div>
+                <div className="my-1 font-mono text-base font-bold text-neutral-100">
                   {st.isHarmonic ? `<${st.fret}>` : st.fret}
                 </div>
                 <div
                   className={`inline-block rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                    st.rh === 'Pick' || st.rh === 'p' || st.rh === 'PM'
-                      ? 'bg-amber-500/20 text-amber-300'
-                      : st.rh === 'Harm' || st.rh === 'Tap'
-                      ? 'bg-purple-500/20 text-purple-300'
-                      : 'bg-cyan-500/20 text-cyan-300'
-                  }`}
+ st.rh === 'Pick' || st.rh === 'p' || st.rh === 'PM'
+ ? 'bg-neutral-800 text-neutral-200'
+ : st.rh === 'Harm' || st.rh === 'Tap'
+ ? 'bg-neutral-800 text-neutral-200'
+ : 'bg-neutral-800 text-neutral-200'
+ }`}
                 >
                   {st.rh}
                 </div>
@@ -456,16 +456,16 @@ export const TechniquesView: React.FC<TechniquesViewProps> = ({ tone }) => {
 
         {/* Context & Bridge Explanation */}
         <div className="grid gap-4 md:grid-cols-2 text-xs leading-relaxed">
-          <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-3.5">
-            <div className="font-semibold text-amber-300">Why This Matters at 20 Years</div>
-            <p className="mt-1 text-slate-300">{tech.why20Years}</p>
+          <div className="rounded-lg border border-neutral-800 bg-neutral-900/70 p-3.5">
+            <div className="font-semibold text-neutral-200">Why This Matters at 20 Years</div>
+            <p className="mt-1 text-neutral-300">{tech.why20Years}</p>
           </div>
-          <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-3.5">
-            <div className="flex items-center gap-1.5 font-semibold text-cyan-300">
+          <div className="rounded-lg border border-neutral-600 bg-neutral-800 p-3.5">
+            <div className="flex items-center gap-1.5 font-semibold text-neutral-200">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Classical ↔ Band Style Bridge</span>
             </div>
-            <p className="mt-1 text-slate-300">{tech.bridgeNote}</p>
+            <p className="mt-1 text-neutral-300">{tech.bridgeNote}</p>
           </div>
         </div>
       </div>

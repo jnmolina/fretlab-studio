@@ -80,10 +80,10 @@ export const ProgressionsView: React.FC<ProgressionsViewProps> = ({ tuning, tone
             type="button"
             onClick={() => setStyleFilter(st)}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-              styleFilter === st
-                ? 'border border-cyan-500/40 bg-cyan-500/20 text-cyan-300'
-                : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200'
-            }`}
+ styleFilter === st
+ ? 'border border-neutral-600 bg-neutral-800 text-neutral-200'
+ : 'border border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-neutral-200'
+ }`}
           >
             {st}
           </button>
@@ -98,19 +98,19 @@ export const ProgressionsView: React.FC<ProgressionsViewProps> = ({ tuning, tone
             type="button"
             onClick={() => setProgId(p.id)}
             className={`rounded-xl border p-3.5 text-left transition-all ${
-              prog.id === p.id
-                ? 'border-amber-500/60 bg-amber-500/10'
-                : 'border-slate-800 bg-[#13151c] hover:border-slate-700'
-            }`}
+ prog.id === p.id
+ ? 'border-neutral-600 bg-neutral-800'
+ : 'border-neutral-800 bg-[#141414] hover:border-neutral-700'
+ }`}
           >
-            <div className="flex items-center justify-between text-[10px] font-mono uppercase text-cyan-400">
+            <div className="flex items-center justify-between text-[10px] font-mono uppercase text-neutral-200">
               <span>{p.style}</span>
               <span>{p.keyLabel}</span>
             </div>
-            <div className="mt-1 text-sm font-semibold text-slate-100">{p.title}</div>
+            <div className="mt-1 text-sm font-semibold text-neutral-100">{p.title}</div>
             <div className="mt-2 flex flex-wrap gap-1.5 font-mono text-xs">
               {p.chords.map((c, idx) => (
-                <span key={idx} className="rounded bg-slate-900 px-2 py-0.5 text-amber-300">
+                <span key={idx} className="rounded bg-neutral-900 px-2 py-0.5 text-neutral-200">
                   {c.symbol}
                 </span>
               ))}
@@ -120,30 +120,30 @@ export const ProgressionsView: React.FC<ProgressionsViewProps> = ({ tuning, tone
       </div>
 
       {/* Active Sequencer & Controls */}
-      <div className="rounded-xl border border-slate-800 bg-[#13151c] p-4 space-y-4">
+      <div className="rounded-xl border border-neutral-800 bg-[#141414] p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-slate-100">{prog.title}</h3>
-            <p className="mt-0.5 text-xs text-slate-400">{prog.description}</p>
+            <h3 className="text-base font-bold text-neutral-100">{prog.title}</h3>
+            <p className="mt-0.5 text-xs text-neutral-400">{prog.description}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs">
-              <span className="text-slate-400">BPM</span>
+            <div className="flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-1.5 text-xs">
+              <span className="text-neutral-400">BPM</span>
               <input
                 type="range"
                 min={60}
                 max={160}
                 value={bpm}
                 onChange={(e) => setBpm(Number(e.target.value))}
-                className="w-20 accent-amber-500"
+                className="w-20 accent-neutral-300"
               />
-              <span className="w-7 font-mono font-semibold text-amber-300">{bpm}</span>
+              <span className="w-7 font-mono font-semibold text-neutral-200">{bpm}</span>
             </div>
 
             <button
               type="button"
               onClick={() => setArpMode(!arpMode)}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300"
+              className="rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs font-medium text-neutral-300"
             >
               Feel: {arpMode ? 'Arpeggiated' : 'Block Strum'}
             </button>
@@ -152,10 +152,10 @@ export const ProgressionsView: React.FC<ProgressionsViewProps> = ({ tuning, tone
               type="button"
               onClick={() => (isPlaying ? stopLoop() : startLoop())}
               className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold ${
-                isPlaying
-                  ? 'bg-rose-500 text-white hover:bg-rose-400'
-                  : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
-              }`}
+ isPlaying
+ ? 'bg-neutral-200 text-neutral-950 hover:bg-white'
+ : 'bg-neutral-100 text-neutral-950 hover:bg-white'
+ }`}
             >
               {isPlaying ? <Square className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               {isPlaying ? 'Stop Loop' : 'Play Loop'}
@@ -176,28 +176,28 @@ export const ProgressionsView: React.FC<ProgressionsViewProps> = ({ tuning, tone
                   audio.playChord(c.midiNotes, tone, arpMode ? 110 : 28, 1.8);
                 }}
                 className={`rounded-xl border p-3 text-left transition-all ${
-                  active
-                    ? 'border-amber-400 bg-amber-500/15 shadow-lg shadow-amber-500/10'
-                    : 'border-slate-800 bg-slate-900/80 hover:border-slate-700'
-                }`}
+ active
+ ? 'border-neutral-600 bg-neutral-800 shadow-lg '
+ : 'border-neutral-800 bg-neutral-900/80 hover:border-neutral-700'
+ }`}
               >
                 <div className="flex items-center justify-between font-mono text-xs">
-                  <span className="text-slate-400">{c.roman}</span>
-                  <span className="text-cyan-400">{c.scaleId.replace('_', ' ')}</span>
+                  <span className="text-neutral-400">{c.roman}</span>
+                  <span className="text-neutral-200">{c.scaleId.replace('_', ' ')}</span>
                 </div>
-                <div className="mt-1 font-mono text-lg font-bold text-slate-100">{c.symbol}</div>
-                <div className="mt-1 text-[11px] text-slate-400">{c.functionNote}</div>
+                <div className="mt-1 font-mono text-lg font-bold text-neutral-100">{c.symbol}</div>
+                <div className="mt-1 text-[11px] text-neutral-400">{c.functionNote}</div>
               </button>
             );
           })}
         </div>
 
-        <div className="flex items-start gap-2 rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-3 text-xs text-cyan-200">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
+        <div className="flex items-start gap-2 rounded-lg border border-neutral-600 bg-neutral-800 p-3 text-xs text-neutral-200">
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-neutral-200" />
           <div>
             <span className="font-semibold">Voice Leading & Target Scale: </span>
             {prog.voiceLeadingTip} — Fretboard below shows{' '}
-            <strong className="text-amber-300">{currentChord.symbol}</strong> target scale (
+            <strong className="text-neutral-200">{currentChord.symbol}</strong> target scale (
             {targetScale.name}).
           </div>
         </div>

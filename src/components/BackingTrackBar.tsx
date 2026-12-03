@@ -225,24 +225,24 @@ export const BackingTrackBar: React.FC<BackingTrackBarProps> = ({
   const rootName = getNoteName(rootPc, preferFlat);
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/95 px-2.5 py-1.5 text-xs">
+    <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900/95 px-2.5 py-1.5 text-xs">
       {/* Start / Stop Backing Track */}
       <button
         type="button"
         onClick={() => (running ? stop() : setRunning(true))}
         className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-semibold transition-all ${
-          running
-            ? 'bg-rose-500 text-white shadow-md shadow-rose-500/20'
-            : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
-        }`}
+ running
+ ? 'bg-neutral-200 text-neutral-950 shadow-md '
+ : 'bg-neutral-100 text-neutral-950 hover:bg-white'
+ }`}
       >
         {running ? <Square className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         <span>{running ? 'Stop Backing' : 'Play Drums + Bass'}</span>
       </button>
 
       {/* Drum Loop Picker */}
-      <div className="flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-950 px-2 py-1">
-        <Drum className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+      <div className="flex items-center gap-1 rounded-lg border border-neutral-700/80 bg-neutral-950 px-2 py-1">
+        <Drum className="h-3.5 w-3.5 text-neutral-200 shrink-0" />
         <select
           value={grooveId}
           onChange={(e) => {
@@ -251,10 +251,10 @@ export const BackingTrackBar: React.FC<BackingTrackBarProps> = ({
             const found = GROOVES.find((g) => g.id === gId);
             if (found) setBpm(found.defaultBpm);
           }}
-          className="bg-transparent text-xs font-medium text-slate-200 focus:outline-none"
+          className="bg-transparent text-xs font-medium text-neutral-200 focus:outline-none"
         >
           {GROOVES.map((g) => (
-            <option key={g.id} value={g.id} className="bg-slate-900">
+            <option key={g.id} value={g.id} className="bg-neutral-900">
               {g.name}
             </option>
           ))}
@@ -266,29 +266,29 @@ export const BackingTrackBar: React.FC<BackingTrackBarProps> = ({
         type="button"
         onClick={() => setBassEnabled(!bassEnabled)}
         className={`flex items-center gap-1 rounded-lg border px-2 py-1 font-mono text-[11px] font-semibold transition-all ${
-          bassEnabled
-            ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300'
-            : 'border-slate-800 bg-slate-950 text-slate-500'
-        }`}
+ bassEnabled
+ ? 'border-neutral-600 bg-neutral-800 text-neutral-200'
+ : 'border-neutral-800 bg-neutral-950 text-neutral-500'
+ }`}
       >
         <Volume2 className="h-3 w-3" />
         <span>Bass ({rootName})</span>
       </button>
 
       {/* Harmony Pad Selector */}
-      <div className="flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-950 px-2 py-1">
-        <Music className="h-3 w-3 text-cyan-400 shrink-0" />
+      <div className="flex items-center gap-1 rounded-lg border border-neutral-700/80 bg-neutral-950 px-2 py-1">
+        <Music className="h-3 w-3 text-neutral-200 shrink-0" />
         <select
           value={harmonyMode}
           onChange={(e) => setHarmonyMode(e.target.value as HarmonyMode)}
-          className="bg-transparent font-mono text-[11px] text-slate-200 focus:outline-none"
+          className="bg-transparent font-mono text-[11px] text-neutral-200 focus:outline-none"
           title="Supporting Harmony Chord Pad"
         >
-          <option value="off" className="bg-slate-900">Harmony: Off</option>
-          <option value="minor" className="bg-slate-900">Pad: {rootName}m (1-b3-5)</option>
-          <option value="major" className="bg-slate-900">Pad: {rootName} (1-3-5)</option>
-          <option value="maj7" className="bg-slate-900">Pad: {rootName}maj7</option>
-          <option value="power" className="bg-slate-900">Pad: {rootName}5 (Power)</option>
+          <option value="off" className="bg-neutral-900">Harmony: Off</option>
+          <option value="minor" className="bg-neutral-900">Pad: {rootName}m (1-b3-5)</option>
+          <option value="major" className="bg-neutral-900">Pad: {rootName} (1-3-5)</option>
+          <option value="maj7" className="bg-neutral-900">Pad: {rootName}maj7</option>
+          <option value="power" className="bg-neutral-900">Pad: {rootName}5 (Power)</option>
         </select>
       </div>
 
@@ -300,13 +300,13 @@ export const BackingTrackBar: React.FC<BackingTrackBarProps> = ({
           max={220}
           value={bpm}
           onChange={(e) => setBpm(Math.min(220, Math.max(40, Number(e.target.value) || 40)))}
-          className="w-12 rounded bg-slate-950 px-1 py-0.5 text-center font-mono text-xs text-amber-300 focus:outline-none"
+          className="w-12 rounded bg-neutral-950 px-1 py-0.5 text-center font-mono text-xs text-neutral-200 focus:outline-none"
         />
-        <span className="font-mono text-[10px] text-slate-400">BPM</span>
+        <span className="font-mono text-[10px] text-neutral-400">BPM</span>
         <button
           type="button"
           onClick={handleTap}
-          className="rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-300 hover:border-cyan-500/50"
+          className="rounded border border-neutral-700 bg-neutral-800 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-300 hover:border-neutral-600"
         >
           Tap
         </button>
@@ -320,12 +320,12 @@ export const BackingTrackBar: React.FC<BackingTrackBarProps> = ({
             <span
               key={bIdx}
               className={`h-2 w-2 rounded-full transition-all ${
-                active
-                  ? i === 0
-                    ? 'bg-amber-400 scale-125'
-                    : 'bg-cyan-400 scale-110'
-                  : 'bg-slate-700'
-              }`}
+ active
+ ? i === 0
+ ? 'bg-neutral-100 scale-125'
+ : 'bg-neutral-100 scale-110'
+ : 'bg-neutral-700'
+ }`}
             />
           );
         })}

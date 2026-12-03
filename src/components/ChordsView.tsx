@@ -84,9 +84,9 @@ export const ChordsView: React.FC<ChordsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Root & Playback Controls */}
-      <div className="grid gap-4 rounded-xl border border-slate-800 bg-[#13151c] p-4 lg:grid-cols-12">
+      <div className="grid gap-4 rounded-xl border border-neutral-800 bg-[#141414] p-4 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-neutral-400">
             Chord Root
           </span>
           <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-12">
@@ -96,10 +96,10 @@ export const ChordsView: React.FC<ChordsViewProps> = ({
                 type="button"
                 onClick={() => setRootPc(pc)}
                 className={`rounded-lg py-1.5 font-mono text-xs font-semibold transition-all ${
-                  rootPc === pc
-                    ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                    : 'bg-slate-800/70 text-slate-300 hover:bg-slate-700'
-                }`}
+ rootPc === pc
+ ? 'bg-neutral-100 text-neutral-950 shadow-md '
+ : 'bg-neutral-800/70 text-neutral-300 hover:bg-neutral-700'
+ }`}
               >
                 {n}
               </button>
@@ -109,13 +109,13 @@ export const ChordsView: React.FC<ChordsViewProps> = ({
 
         <div className="flex flex-wrap items-end gap-2 lg:col-span-5 lg:justify-end">
           <div>
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-400">
               Scale Overlay
             </span>
             <select
               value={overlayScaleId}
               onChange={(e) => setOverlayScaleId(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200 focus:border-cyan-500 focus:outline-none"
+              className="rounded-lg border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-xs text-neutral-200 focus:border-neutral-600 focus:outline-none"
             >
               <option value="none">Chord Only</option>
               {SCALES.map((s) => (
@@ -129,7 +129,7 @@ export const ChordsView: React.FC<ChordsViewProps> = ({
           <button
             type="button"
             onClick={() => setLabelMode(labelMode === 'notes' ? 'intervals' : 'notes')}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-500"
+            className="rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs font-medium text-neutral-300 hover:border-neutral-500"
           >
             {labelMode === 'notes' ? 'Showing: Notes' : 'Showing: Fingerings'}
           </button>
@@ -137,7 +137,7 @@ export const ChordsView: React.FC<ChordsViewProps> = ({
           <button
             type="button"
             onClick={() => audio.playChord(midiNotes, tone, 25, 2.2)}
-            className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400"
+            className="flex items-center gap-1.5 rounded-lg bg-neutral-100 px-3.5 py-2 text-xs font-semibold text-neutral-950 hover:bg-white"
           >
             <Volume2 className="h-3.5 w-3.5" /> Strum
           </button>
@@ -145,7 +145,7 @@ export const ChordsView: React.FC<ChordsViewProps> = ({
           <button
             type="button"
             onClick={() => audio.playChord(midiNotes, tone, 150, 2.0)}
-            className="flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+            className="flex items-center gap-1.5 rounded-lg bg-neutral-100 px-3.5 py-2 text-xs font-semibold text-neutral-950 hover:bg-white"
           >
             <Layers className="h-3.5 w-3.5" /> Arpeggiate
           </button>
@@ -165,10 +165,10 @@ export const ChordsView: React.FC<ChordsViewProps> = ({
                 if (first) setVoicingId(first.id);
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                category === cat
-                  ? 'border border-cyan-500/40 bg-cyan-500/20 text-cyan-300'
-                  : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200'
-              }`}
+ category === cat
+ ? 'border border-neutral-600 bg-neutral-800 text-neutral-200'
+ : 'border border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-neutral-200'
+ }`}
             >
               {cat}
             </button>
@@ -184,19 +184,19 @@ export const ChordsView: React.FC<ChordsViewProps> = ({
                 setVoicingId(v.id);
               }}
               className={`rounded-xl border p-3 text-left transition-all ${
-                voicing.id === v.id
-                  ? 'border-amber-500/60 bg-amber-500/10'
-                  : 'border-slate-800 bg-[#13151c] hover:border-slate-700'
-              }`}
+ voicing.id === v.id
+ ? 'border-neutral-600 bg-neutral-800'
+ : 'border-neutral-800 bg-[#141414] hover:border-neutral-700'
+ }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-sm font-bold text-amber-300">
+                <span className="font-mono text-sm font-bold text-neutral-200">
                   {getNoteName(rootPc, preferFlat)}
                   {v.symbol}
                 </span>
-                <span className="font-mono text-[10px] text-slate-400">{v.formula}</span>
+                <span className="font-mono text-[10px] text-neutral-400">{v.formula}</span>
               </div>
-              <div className="mt-1 text-xs font-medium text-slate-200">{v.name}</div>
+              <div className="mt-1 text-xs font-medium text-neutral-200">{v.name}</div>
             </button>
           ))}
         </div>
@@ -217,26 +217,26 @@ export const ChordsView: React.FC<ChordsViewProps> = ({
       />
 
       {/* Voicing Details */}
-      <div className="grid gap-4 rounded-xl border border-slate-800 bg-[#13151c] p-4 md:grid-cols-2">
+      <div className="grid gap-4 rounded-xl border border-neutral-800 bg-[#141414] p-4 md:grid-cols-2">
         <div>
-          <h3 className="text-sm font-semibold text-amber-300">
+          <h3 className="text-sm font-semibold text-neutral-200">
             Harmonic & Fretboard Architecture
           </h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{voicing.description}</p>
+          <p className="mt-1.5 text-xs leading-relaxed text-neutral-300">{voicing.description}</p>
           <div className="mt-3 flex flex-wrap gap-2 font-mono text-xs">
-            <span className="rounded bg-slate-900 px-2.5 py-1 text-slate-300">
+            <span className="rounded bg-neutral-900 px-2.5 py-1 text-neutral-300">
               Anchor Fret: {anchorFret}
             </span>
-            <span className="rounded bg-slate-900 px-2.5 py-1 text-slate-300">
+            <span className="rounded bg-neutral-900 px-2.5 py-1 text-neutral-300">
               Formula: {voicing.formula}
             </span>
           </div>
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-cyan-300">
+          <h3 className="text-sm font-semibold text-neutral-200">
             Right-Hand Application (Classical → Hybrid)
           </h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{voicing.pickingHint}</p>
+          <p className="mt-1.5 text-xs leading-relaxed text-neutral-300">{voicing.pickingHint}</p>
         </div>
       </div>
     </div>

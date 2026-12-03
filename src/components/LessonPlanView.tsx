@@ -318,26 +318,26 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Band / Artist Style Lens Selector */}
-      <div className="rounded-xl border border-slate-800 bg-[#13151c] p-5 space-y-4">
+      <div className="rounded-xl border border-neutral-800 bg-[#141414] p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-sm font-bold text-amber-300">
+            <div className="flex items-center gap-2 text-sm font-bold text-neutral-200">
               <Sparkles className="h-4 w-4" />
               <span>Band &amp; Style Customizer (Filter Lesson Plan &amp; Load Jam Rig)</span>
             </div>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-neutral-400">
               Select a band influence to filter the curriculum and one-click load their tuning, tone, key, and drum + root-bass groove.
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-slate-300">
-              Curriculum Mastery: <strong className="text-cyan-300">{completedSteps.length}</strong> /{' '}
+            <span className="font-mono text-xs text-neutral-300">
+              Curriculum Mastery: <strong className="text-neutral-200">{completedSteps.length}</strong> /{' '}
               {CURRICULUM.length} ({progressPct}%)
             </span>
             <button
               type="button"
               onClick={() => setCompletedSteps([])}
-              className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-slate-400 hover:text-slate-200"
+              className="flex items-center gap-1 rounded-lg border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-xs text-neutral-400 hover:text-neutral-200"
             >
               <RotateCcw className="h-3 w-3" /> Reset
             </button>
@@ -350,10 +350,10 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
             type="button"
             onClick={() => setSelectedBand('all')}
             className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
-              selectedBand === 'all'
-                ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                : 'border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
-            }`}
+ selectedBand === 'all'
+ ? 'bg-neutral-100 text-neutral-950 shadow-md '
+ : 'border border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700'
+ }`}
           >
             All Styles (Full 12-Step Roadmap)
           </button>
@@ -363,10 +363,10 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
               type="button"
               onClick={() => setSelectedBand(bp.id)}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
-                selectedBand === bp.id
-                  ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20'
-                  : 'border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
-              }`}
+ selectedBand === bp.id
+ ? 'bg-neutral-100 text-neutral-950 shadow-md '
+ : 'border border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-700'
+ }`}
             >
               {bp.name}
             </button>
@@ -378,25 +378,25 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
           {(activeBandProfile ? [activeBandProfile] : BAND_PROFILES).map((bp) => (
             <div
               key={bp.id}
-              className="flex flex-col justify-between rounded-xl border border-slate-800/90 bg-slate-900/75 p-4"
+              className="flex flex-col justify-between rounded-xl border border-neutral-800/90 bg-neutral-900/75 p-4"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-slate-100">{bp.name}</span>
-                  <span className="font-mono text-[10px] text-amber-300">{bp.artists}</span>
+                  <span className="text-sm font-bold text-neutral-100">{bp.name}</span>
+                  <span className="font-mono text-[10px] text-neutral-200">{bp.artists}</span>
                 </div>
-                <p className="text-xs text-slate-400">{bp.vibe}</p>
-                <div className="space-y-1 pt-1 text-[11px] text-slate-300">
+                <p className="text-xs text-neutral-400">{bp.vibe}</p>
+                <div className="space-y-1 pt-1 text-[11px] text-neutral-300">
                   <div>
-                    <strong className="text-cyan-400">Scales: </strong>
+                    <strong className="text-neutral-200">Scales: </strong>
                     {bp.scales}
                   </div>
                   <div>
-                    <strong className="text-amber-400">Voicings/Tuning: </strong>
+                    <strong className="text-neutral-200">Voicings/Tuning: </strong>
                     {bp.voicingsAndTuning}
                   </div>
                   <div>
-                    <strong className="text-emerald-400">Techniques: </strong>
+                    <strong className="text-neutral-200">Techniques: </strong>
                     {bp.techniqueFocus}
                   </div>
                 </div>
@@ -405,7 +405,7 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
               <button
                 type="button"
                 onClick={() => onApplyPreset(bp.preset)}
-                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/15 py-2 text-xs font-semibold text-cyan-200 transition-all hover:bg-cyan-500 hover:text-slate-950"
+                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg border border-neutral-600 bg-neutral-800 py-2 text-xs font-semibold text-neutral-200 transition-all hover:bg-white hover:text-neutral-950"
               >
                 <Sliders className="h-3.5 w-3.5" />
                 Load {bp.name.split(' ')[0]} Tone, Tuning &amp; Drum/Bass Groove
@@ -418,8 +418,8 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
       {/* Ordered Progressive Lesson Plan */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-3 lg:col-span-8">
-          <div className="flex items-center gap-2 text-sm font-bold text-slate-100">
-            <BookOpen className="h-4 w-4 text-amber-400" />
+          <div className="flex items-center gap-2 text-sm font-bold text-neutral-100">
+            <BookOpen className="h-4 w-4 text-neutral-200" />
             <span>
               Ordered Progression Roadmap ({visibleSteps.length} Steps Shown — Practice Top to Bottom)
             </span>
@@ -431,10 +431,10 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
               <div
                 key={step.id}
                 className={`rounded-xl border p-4 transition-all ${
-                  isDone
-                    ? 'border-emerald-500/40 bg-emerald-500/10'
-                    : 'border-slate-800 bg-[#13151c] hover:border-slate-700'
-                }`}
+ isDone
+ ? 'border-neutral-600 bg-neutral-800'
+ : 'border-neutral-800 bg-[#141414] hover:border-neutral-700'
+ }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-start gap-3 flex-1">
@@ -445,38 +445,38 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
                       title="Mark Step Complete"
                     >
                       {isDone ? (
-                        <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+                        <CheckCircle2 className="h-5 w-5 text-neutral-200" />
                       ) : (
-                        <Circle className="h-5 w-5 text-slate-500 hover:text-amber-400" />
+                        <Circle className="h-5 w-5 text-neutral-500 hover:text-white" />
                       )}
                     </button>
                     <div className="space-y-1.5 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded bg-amber-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300">
+                        <span className="rounded bg-neutral-800 px-2 py-0.5 font-mono text-[10px] font-bold text-neutral-200">
                           {step.order}
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400">
+                        <span className="text-[11px] font-medium text-neutral-400">
                           {step.phase}
                         </span>
                       </div>
                       <h4
                         className={`text-sm font-bold ${
-                          isDone ? 'line-through text-slate-400' : 'text-slate-100'
-                        }`}
+ isDone ? 'line-through text-neutral-400' : 'text-neutral-100'
+ }`}
                       >
                         {step.title}
                       </h4>
-                      <div className="text-xs font-medium text-cyan-300">
+                      <div className="text-xs font-medium text-neutral-200">
                         Mastery Target: {step.goal}
                       </div>
-                      <p className="text-xs text-slate-400 leading-relaxed">
+                      <p className="text-xs text-neutral-400 leading-relaxed">
                         {step.practiceOrderTip}
                       </p>
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {step.bands.map((bId) => (
                           <span
                             key={bId}
-                            className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 font-mono text-[10px] uppercase text-slate-300"
+                            className="rounded border border-neutral-700 bg-neutral-900 px-2 py-0.5 font-mono text-[10px] uppercase text-neutral-300"
                           >
                             {bId}
                           </span>
@@ -488,7 +488,7 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateTab(step.targetTab)}
-                    className="flex shrink-0 items-center gap-1 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-slate-700"
+                    className="flex shrink-0 items-center gap-1 rounded-lg bg-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-200 hover:bg-neutral-700"
                   >
                     <span>Open Lab</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -501,11 +501,11 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
 
         {/* Friend & Band Jam Notes / Customizer */}
         <div className="space-y-4 lg:col-span-4">
-          <div className="rounded-xl border border-slate-800 bg-[#13151c] p-4 space-y-3">
-            <h3 className="text-sm font-bold text-amber-300">
+          <div className="rounded-xl border border-neutral-800 bg-[#141414] p-4 space-y-3">
+            <h3 className="text-sm font-bold text-neutral-200">
               How to Order Each Practice Session
             </h3>
-            <ol className="list-decimal space-y-2 pl-4 text-xs text-slate-300 leading-relaxed">
+            <ol className="list-decimal space-y-2 pl-4 text-xs text-neutral-300 leading-relaxed">
               <li>
                 <strong>First 15 min (Acoustic/Classical Clean):</strong> Run Phase 1 intervals, P-I-M-A planting, and close/spread triads with zero distortion so you can’t hide sloppy fretting.
               </li>
@@ -518,21 +518,21 @@ export const LessonPlanView: React.FC<LessonPlanViewProps> = ({
             </ol>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-[#13151c] p-4 space-y-2">
+          <div className="rounded-xl border border-neutral-800 bg-[#141414] p-4 space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-cyan-300">
+              <h3 className="text-sm font-bold text-neutral-200">
                 Shared Band &amp; Song Target Notes
               </h3>
-              <span className="font-mono text-[10px] text-slate-500">Auto-saved</span>
+              <span className="font-mono text-[10px] text-neutral-500">Auto-saved</span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-neutral-400">
               Jot down songs, riff timestamps, or BPM benchmarks you and your friend are working on:
             </p>
             <textarea
               rows={9}
               value={customNotes}
               onChange={(e) => setCustomNotes(e.target.value)}
-              className="w-full rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-xs text-slate-200 focus:border-cyan-500 focus:outline-none"
+              className="w-full rounded-lg border border-neutral-800 bg-neutral-950 p-3 font-mono text-xs text-neutral-200 focus:border-neutral-600 focus:outline-none"
             />
           </div>
         </div>

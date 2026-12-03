@@ -556,17 +556,17 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
   const getCategoryIcon = (cat: SearchItem['category']) => {
     switch (cat) {
       case 'Tab Lesson':
-        return <FileMusic className="h-3.5 w-3.5 text-amber-400" />;
+        return <FileMusic className="h-3.5 w-3.5 text-neutral-200" />;
       case 'Scale / Mode':
-        return <Music className="h-3.5 w-3.5 text-cyan-400" />;
+        return <Music className="h-3.5 w-3.5 text-neutral-200" />;
       case 'Chord Voicing':
-        return <Grid className="h-3.5 w-3.5 text-emerald-400" />;
+        return <Grid className="h-3.5 w-3.5 text-neutral-200" />;
       case 'Progression':
-        return <Repeat className="h-3.5 w-3.5 text-purple-400" />;
+        return <Repeat className="h-3.5 w-3.5 text-neutral-200" />;
       case 'Drum Groove':
-        return <Drum className="h-3.5 w-3.5 text-rose-400" />;
+        return <Drum className="h-3.5 w-3.5 text-neutral-200" />;
       default:
-        return <Sparkles className="h-3.5 w-3.5 text-amber-300" />;
+        return <Sparkles className="h-3.5 w-3.5 text-neutral-200" />;
     }
   };
 
@@ -576,12 +576,12 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700/90 bg-[#12141c] shadow-2xl"
+        className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-neutral-700/90 bg-[#141414] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Search & Ask Input Bar */}
-        <div className="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
-          <Search className="h-4 w-4 shrink-0 text-amber-400" />
+        <div className="flex items-center gap-2 border-b border-neutral-800 px-4 py-3">
+          <Search className="h-4 w-4 shrink-0 text-neutral-200" />
           <input
             ref={inputRef}
             type="text"
@@ -592,19 +592,19 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
               if (e.key === 'Escape') onClose();
             }}
             placeholder='Search tabs, chords, scales, or ask AI (e.g. "notes in D harmonic minor")...'
-            className="w-full bg-transparent text-xs text-slate-100 placeholder-slate-500 focus:outline-none sm:text-sm"
+            className="w-full bg-transparent text-xs text-neutral-100 placeholder-neutral-500 focus:outline-none sm:text-sm"
           />
           <button
             type="button"
             onClick={() => handleAskAgent()}
-            className="flex shrink-0 items-center gap-1 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
+            className="flex shrink-0 items-center gap-1 rounded-lg bg-neutral-100 px-3 py-1.5 text-xs font-bold text-neutral-950 hover:bg-white"
           >
             <Send className="h-3 w-3" /> Ask AI
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+            className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200"
           >
             <X className="h-4 w-4" />
           </button>
@@ -614,9 +614,9 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
         <div className="flex-1 overflow-y-auto p-4 space-y-5">
           {/* Instant App Search Results */}
           <div>
-            <div className="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-neutral-400">
               <span>Instant App Finder ({filteredResults.length} matches)</span>
-              <span className="font-mono text-[10px] text-slate-500">Click to jump</span>
+              <span className="font-mono text-[10px] text-neutral-500">Click to jump</span>
             </div>
             <div className="grid gap-1.5 sm:grid-cols-2">
               {filteredResults.map((item) => (
@@ -624,20 +624,20 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
                   key={item.id}
                   type="button"
                   onClick={item.onSelect}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-slate-800/90 bg-slate-900/75 px-3 py-2 text-left transition-all hover:border-amber-500/50 hover:bg-slate-800/90"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-neutral-800/90 bg-neutral-900/75 px-3 py-2 text-left transition-all hover:border-neutral-600 hover:bg-neutral-800/90"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     {getCategoryIcon(item.category)}
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-semibold text-slate-100">
+                      <div className="truncate text-xs font-semibold text-neutral-100">
                         {item.title}
                       </div>
-                      <div className="truncate text-[10px] text-slate-400">
+                      <div className="truncate text-[10px] text-neutral-400">
                         {item.subtitle}
                       </div>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
+                  <span className="shrink-0 rounded bg-neutral-800 px-2 py-0.5 font-mono text-[10px] font-semibold text-neutral-200">
                     {item.actionLabel}
                   </span>
                 </button>
@@ -646,16 +646,16 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
           </div>
 
           {/* Minimal AI Guitar Coach Section */}
-          <div className="border-t border-slate-800/90 pt-4 space-y-3">
+          <div className="border-t border-neutral-800/90 pt-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-cyan-300">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-200">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>FretLab AI Guitar Coach</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowKeyInput(!showKeyInput)}
-                className="flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2 py-0.5 font-mono text-[10px] text-slate-400 hover:text-slate-200"
+                className="flex items-center gap-1 rounded-md border border-neutral-800 bg-neutral-900 px-2 py-0.5 font-mono text-[10px] text-neutral-400 hover:text-neutral-200"
               >
                 <KeyRound className="h-3 w-3" />
                 <span>{geminiKey ? 'Gemini Key: Connected' : 'Optional: Connect Gemini Key'}</span>
@@ -663,18 +663,18 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
             </div>
 
             {showKeyInput && (
-              <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 p-2.5 text-xs">
+              <div className="flex items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-950 p-2.5 text-xs">
                 <input
                   type="password"
                   value={geminiKey}
                   onChange={(e) => handleSaveKey(e.target.value)}
                   placeholder="Optional: Paste Google Gemini API key (saved locally in browser)..."
-                  className="flex-1 bg-transparent font-mono text-xs text-slate-200 focus:outline-none"
+                  className="flex-1 bg-transparent font-mono text-xs text-neutral-200 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowKeyInput(false)}
-                  className="rounded bg-cyan-500/20 px-2.5 py-1 font-semibold text-cyan-300"
+                  className="rounded bg-neutral-800 px-2.5 py-1 font-semibold text-neutral-200"
                 >
                   Done
                 </button>
@@ -688,7 +688,7 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
                   key={qp}
                   type="button"
                   onClick={() => handleAskAgent(qp)}
-                  className="rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1 text-[11px] text-slate-300 transition-colors hover:border-cyan-500/50 hover:text-cyan-200"
+                  className="rounded-lg border border-neutral-800 bg-neutral-900/90 px-2.5 py-1 text-[11px] text-neutral-300 transition-colors hover:border-neutral-600 hover:text-white"
                 >
                   {qp}
                 </button>
@@ -701,10 +701,10 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
                 <div
                   key={idx}
                   className={`rounded-xl border p-3 text-xs leading-relaxed ${
-                    msg.role === 'user'
-                      ? 'ml-8 border-amber-500/30 bg-amber-500/10 text-amber-100'
-                      : 'border-slate-800 bg-slate-900/90 text-slate-200'
-                  }`}
+ msg.role === 'user'
+ ? 'ml-8 border-neutral-600 bg-neutral-800 text-neutral-200'
+ : 'border-neutral-800 bg-neutral-900/90 text-neutral-200'
+ }`}
                 >
                   <div className="whitespace-pre-line">{msg.text}</div>
                   {msg.actions && msg.actions.length > 0 && (
@@ -714,7 +714,7 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
                           key={aIdx}
                           type="button"
                           onClick={act.run}
-                          className="inline-flex items-center gap-1 rounded-lg bg-cyan-500 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-cyan-400"
+                          className="inline-flex items-center gap-1 rounded-lg bg-neutral-100 px-3 py-1.5 text-[11px] font-bold text-neutral-950 hover:bg-white"
                         >
                           <span>{act.label}</span>
                           <ArrowRight className="h-3 w-3" />
@@ -725,7 +725,7 @@ export const SearchAssistantModal: React.FC<SearchAssistantModalProps> = ({
                 </div>
               ))}
               {isThinking && (
-                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 font-mono text-xs text-cyan-300">
+                <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-3 font-mono text-xs text-neutral-200">
                   Thinking...
                 </div>
               )}

@@ -7,7 +7,7 @@ function createWindow() {
     height: 900,
     minWidth: 960,
     minHeight: 680,
-    backgroundColor: '#0b0c10',
+    backgroundColor: '#0a0a0a',
     title: 'FretLab Studio — Classical to Hybrid Guitar Mastery',
     autoHideMenuBar: true,
     webPreferences: {

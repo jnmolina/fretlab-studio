@@ -61,19 +61,19 @@ export const Fretboard: React.FC<FretboardProps> = ({
   };
 
   return (
-    <div className="w-full overflow-x-auto rounded-xl border border-slate-800 bg-[#0f1118] p-4 shadow-2xl">
+    <div className="w-full overflow-x-auto rounded-xl border border-neutral-800 bg-[#141414] p-4 shadow-2xl">
       <div className="min-w-[820px] select-none">
         {/* Fret Numbers Header */}
         <div className="mb-2 flex items-center">
-          <div className="w-10 shrink-0 text-center text-[11px] font-mono text-slate-500">STR</div>
+          <div className="w-10 shrink-0 text-center text-[11px] font-mono text-neutral-500">STR</div>
           {frets.map((fret) => {
             const inWindow = fret >= fretWindow[0] && fret <= fretWindow[1];
             return (
               <div
                 key={fret}
                 className={`flex-1 text-center font-mono text-xs transition-opacity ${
-                  fret === 0 ? 'max-w-[44px] text-amber-400/90 font-semibold' : ''
-                } ${inWindow ? 'text-slate-300' : 'text-slate-600 opacity-50'}`}
+ fret === 0 ? 'max-w-[44px] text-neutral-200/90 font-semibold' : ''
+ } ${inWindow ? 'text-neutral-300' : 'text-neutral-600 opacity-50'}`}
               >
                 {fret}
               </div>
@@ -82,7 +82,7 @@ export const Fretboard: React.FC<FretboardProps> = ({
         </div>
 
         {/* Strings Grid */}
-        <div className="relative rounded-lg border border-slate-800/90 bg-gradient-to-b from-[#171923] via-[#1c1917] to-[#171923] py-2">
+        <div className="relative rounded-lg border border-neutral-800/90 bg-neutral-900 py-2">
           {/* Fretboard inlays */}
           <div className="pointer-events-none absolute inset-0 flex">
             <div className="w-10 shrink-0" />
@@ -90,16 +90,16 @@ export const Fretboard: React.FC<FretboardProps> = ({
               <div
                 key={fret}
                 className={`relative flex flex-1 items-center justify-center ${
-                  fret === 0 ? 'max-w-[44px] border-r-4 border-amber-200/70 bg-slate-950/60' : 'border-r border-slate-700/60'
-                }`}
+ fret === 0 ? 'max-w-[44px] border-r-4 border-neutral-600 bg-neutral-950/60' : 'border-r border-neutral-700/60'
+ }`}
               >
                 {SINGLE_DOT_FRETS.has(fret) && (
-                  <div className="h-3 w-3 rounded-full bg-slate-600/35 ring-1 ring-slate-500/20" />
+                  <div className="h-3 w-3 rounded-full bg-neutral-600/35 ring-1 ring-neutral-500/20" />
                 )}
                 {DOUBLE_DOT_FRETS.has(fret) && (
                   <div className="flex flex-col gap-10">
-                    <div className="h-3 w-3 rounded-full bg-slate-500/45 ring-1 ring-slate-400/25" />
-                    <div className="h-3 w-3 rounded-full bg-slate-500/45 ring-1 ring-slate-400/25" />
+                    <div className="h-3 w-3 rounded-full bg-neutral-500/45 ring-1 ring-neutral-400/25" />
+                    <div className="h-3 w-3 rounded-full bg-neutral-500/45 ring-1 ring-neutral-400/25" />
                   </div>
                 )}
               </div>
@@ -118,9 +118,9 @@ export const Fretboard: React.FC<FretboardProps> = ({
               return (
                 <div key={strIdx} className="relative flex h-7 items-center">
                   {/* String Label */}
-                  <div className="flex w-10 shrink-0 items-center justify-center font-mono text-xs font-semibold text-slate-400">
+                  <div className="flex w-10 shrink-0 items-center justify-center font-mono text-xs font-semibold text-neutral-400">
                     {isMutedInChord ? (
-                      <span className="text-rose-400 font-bold">✕</span>
+                      <span className="text-neutral-200 font-bold">✕</span>
                     ) : (
                       <span>{stringLabel}</span>
                     )}
@@ -128,7 +128,7 @@ export const Fretboard: React.FC<FretboardProps> = ({
 
                   {/* String Wire */}
                   <div
-                    className="pointer-events-none absolute left-10 right-0 top-1/2 -translate-y-1/2 bg-gradient-to-r from-amber-200/40 via-slate-300/50 to-amber-100/40 shadow-sm"
+                    className="pointer-events-none absolute left-10 right-0 top-1/2 -translate-y-1/2 bg-neutral-900 shadow-sm"
                     style={{ height: `${thickness}px` }}
                   />
 
@@ -156,20 +156,20 @@ export const Fretboard: React.FC<FretboardProps> = ({
                       : inScale && inWindow;
 
                     let badgeClass =
-                      'bg-slate-800/90 text-slate-200 border border-slate-600/80 hover:scale-110';
+                      'bg-neutral-800/90 text-neutral-200 border border-neutral-600/80 hover:scale-110';
                     if (isChordFret) {
                       badgeClass = isRoot
-                        ? 'bg-amber-500 text-slate-950 font-bold border-2 border-amber-200 shadow-lg shadow-amber-500/30 scale-110'
-                        : 'bg-cyan-400 text-slate-950 font-bold border-2 border-cyan-100 shadow-lg shadow-cyan-500/25 scale-105';
+                        ? 'bg-neutral-100 text-neutral-950 font-bold border-2 border-neutral-600 shadow-lg  scale-110'
+                        : 'bg-neutral-100 text-neutral-950 font-bold border-2 border-neutral-600 shadow-lg  scale-105';
                     } else if (isRoot && showMarker) {
                       badgeClass =
-                        'bg-amber-500 text-slate-950 font-bold border border-amber-300 shadow-md shadow-amber-500/25';
+                        'bg-neutral-100 text-neutral-950 font-bold border border-neutral-600 shadow-md ';
                     } else if (isChar && showMarker) {
                       badgeClass =
-                        'bg-cyan-500/90 text-slate-950 font-bold border border-cyan-300 shadow-md shadow-cyan-500/20';
+                        'bg-neutral-400 text-neutral-950 font-bold border border-neutral-200 shadow-md ';
                     } else if (chordOverride && inScale) {
                       badgeClass =
-                        'bg-slate-800/45 text-slate-400 border border-slate-700/50 scale-90';
+                        'bg-neutral-800/45 text-neutral-400 border border-neutral-700/50 scale-90';
                     }
 
                     if (isActivePlay) {
@@ -183,14 +183,14 @@ export const Fretboard: React.FC<FretboardProps> = ({
                         onClick={() => handleFretClick(midi, strIdx, fret)}
                         title={`${noteName} (${intervalName}) — Fret ${fret}`}
                         className={`group relative flex h-7 flex-1 items-center justify-center focus:outline-none ${
-                          fret === 0 ? 'max-w-[44px]' : ''
-                        }`}
+ fret === 0 ? 'max-w-[44px]' : ''
+ }`}
                       >
                         {showMarker ? (
                           <span
                             className={`flex h-6 w-6 items-center justify-center rounded-full font-mono text-[11px] ${
-                              isChordFret ? '' : 'transition-all duration-150'
-                            } ${badgeClass}`}
+ isChordFret ? '' : 'transition-all duration-150'
+ } ${badgeClass}`}
                           >
                             {isChordFret && chordNote?.finger
                               ? labelMode === 'notes'
@@ -199,7 +199,7 @@ export const Fretboard: React.FC<FretboardProps> = ({
                               : displayLabel}
                           </span>
                         ) : (
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full font-mono text-[10px] text-transparent transition-all group-hover:bg-slate-700/70 group-hover:text-slate-200">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full font-mono text-[10px] text-transparent transition-all group-hover:bg-neutral-700/70 group-hover:text-neutral-200">
                             {noteName}
                           </span>
                         )}
@@ -213,19 +213,19 @@ export const Fretboard: React.FC<FretboardProps> = ({
         </div>
 
         {/* Legend */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
           <div className="flex flex-wrap items-center gap-4">
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 rounded-full bg-amber-500" /> Root (1)
+              <span className="inline-block h-3 w-3 rounded-full bg-neutral-100" /> Root (1)
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 rounded-full bg-cyan-500" /> Characteristic Color / Chord Tone
+              <span className="inline-block h-3 w-3 rounded-full bg-neutral-400" /> Characteristic Color / Chord Tone
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 rounded-full border border-slate-600 bg-slate-800" /> Scale Tone
+              <span className="inline-block h-3 w-3 rounded-full border border-neutral-600 bg-neutral-800" /> Scale Tone
             </span>
           </div>
-          <span className="font-mono text-[11px] text-slate-500">
+          <span className="font-mono text-[11px] text-neutral-500">
             Click any fret to audition pitch ({tone})
           </span>
         </div>

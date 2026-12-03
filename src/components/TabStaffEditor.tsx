@@ -245,23 +245,23 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
   const displayStrIndices = [5, 4, 3, 2, 1, 0];
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#12141c] p-4 sm:p-5 shadow-xl space-y-4">
+    <div className="rounded-2xl border border-neutral-800 bg-[#141414] p-4 sm:p-5 shadow-xl space-y-4">
       {/* Top Transport & Title Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800/80 pb-3">
         <div className="flex-1 min-w-[220px]">
           <div className="flex flex-wrap items-center gap-2">
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="rounded-lg border border-transparent bg-transparent px-1.5 py-0.5 text-base font-bold text-slate-100 hover:border-slate-700 focus:border-amber-500 focus:bg-slate-900 focus:outline-none sm:text-lg"
+              className="rounded-lg border border-transparent bg-transparent px-1.5 py-0.5 text-base font-bold text-neutral-100 hover:border-neutral-700 focus:border-neutral-600 focus:bg-neutral-900 focus:outline-none sm:text-lg"
               title="Click to rename lesson before saving"
             />
-            <span className="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-cyan-300">
+            <span className="rounded-md bg-neutral-800 px-2 py-0.5 font-mono text-[11px] font-semibold text-neutral-200">
               {bandTag}
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">{description}</p>
+          <p className="mt-0.5 text-xs text-neutral-400">{description}</p>
         </div>
 
         {/* Transport Controls */}
@@ -271,28 +271,28 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
             type="button"
             onClick={togglePlayback}
             className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
-              isPlaying
-                ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/20'
-                : 'bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-lg shadow-amber-500/15'
-            }`}
+ isPlaying
+ ? 'bg-neutral-200 text-neutral-950 shadow-lg '
+ : 'bg-neutral-100 text-neutral-950 hover:bg-white shadow-lg '
+ }`}
           >
             {isPlaying ? <Square className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             <span>{isPlaying ? 'Stop Tab' : 'Play Tab'}</span>
           </button>
 
           {/* Speed Trainer (50% / 75% / 100%) */}
-          <div className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 p-1 text-xs">
-            <Gauge className="ml-1.5 h-3.5 w-3.5 text-cyan-400" />
+          <div className="flex items-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900 p-1 text-xs">
+            <Gauge className="ml-1.5 h-3.5 w-3.5 text-neutral-200" />
             {[0.5, 0.75, 1].map((mult) => (
               <button
                 key={mult}
                 type="button"
                 onClick={() => setSpeedMultiplier(mult)}
                 className={`rounded-lg px-2 py-1 font-mono text-[11px] font-semibold transition-all ${
-                  speedMultiplier === mult
-                    ? 'bg-cyan-500 text-slate-950'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
+ speedMultiplier === mult
+ ? 'bg-neutral-100 text-neutral-950'
+ : 'text-neutral-400 hover:text-neutral-200'
+ }`}
                 title="Speed Trainer Tempo Multiplier"
               >
                 {Math.round(mult * 100)}%
@@ -301,23 +301,23 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
           </div>
 
           {/* BPM Control */}
-          <div className="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-xs">
+          <div className="flex items-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-900 px-2.5 py-1.5 text-xs">
             <input
               type="number"
               min={40}
               max={220}
               value={bpm}
               onChange={(e) => setBpm(Math.max(40, Math.min(220, Number(e.target.value) || 80)))}
-              className="w-11 bg-transparent text-center font-mono font-bold text-amber-300 focus:outline-none"
+              className="w-11 bg-transparent text-center font-mono font-bold text-neutral-200 focus:outline-none"
             />
-            <span className="font-mono text-[10px] text-slate-400">BPM</span>
+            <span className="font-mono text-[10px] text-neutral-400">BPM</span>
           </div>
 
           {/* Tone Auto vs Header */}
           <button
             type="button"
             onClick={() => setUseLessonTone(!useLessonTone)}
-            className="rounded-xl border border-slate-800 bg-slate-900 px-2.5 py-1.5 font-mono text-[11px] text-slate-300 hover:border-slate-700"
+            className="rounded-xl border border-neutral-800 bg-neutral-900 px-2.5 py-1.5 font-mono text-[11px] text-neutral-300 hover:border-neutral-700"
           >
             Tone: {effectiveTone}
           </button>
@@ -328,13 +328,13 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
       <div
         tabIndex={0}
         onKeyDown={handleStaffKeyDown}
-        className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0b0d13] p-3 focus:border-amber-500/60 focus:outline-none"
+        className="overflow-x-auto rounded-xl border border-neutral-800 bg-[#0a0a0a] p-3 focus:border-neutral-600 focus:outline-none"
       >
-        <div className="mb-2 flex items-center justify-between text-[11px] text-slate-400">
+        <div className="mb-2 flex items-center justify-between text-[11px] text-neutral-400">
           <span>
-            <strong className="text-amber-300">Interactive 6-String Tab Staff:</strong> Click any cell &amp; type fret numbers (<code className="text-slate-200">0–24</code>), arrow keys to move, <code className="text-slate-200">Backspace</code> to clear, or use the keypad below.
+            <strong className="text-neutral-200">Interactive 6-String Tab Staff:</strong> Click any cell &amp; type fret numbers (<code className="text-neutral-200">0–24</code>), arrow keys to move, <code className="text-neutral-200">Backspace</code> to clear, or use the keypad below.
           </span>
-          <span className="font-mono text-[10px] text-slate-500">
+          <span className="font-mono text-[10px] text-neutral-500">
             Effective Tempo: {effectiveBpm} BPM
           </span>
         </div>
@@ -342,15 +342,15 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
         <div className="min-w-[640px] select-none py-1">
           {/* Beat Numbers & Measure Bars */}
           <div className="mb-1 flex items-center">
-            <div className="w-10 shrink-0 text-center font-mono text-[10px] font-bold text-amber-400">
+            <div className="w-10 shrink-0 text-center font-mono text-[10px] font-bold text-neutral-200">
               TAB
             </div>
             {columns.map((_, colIdx) => (
               <div
                 key={colIdx}
                 className={`flex-1 text-center font-mono text-[10px] ${
-                  colIdx % 4 === 0 ? 'font-bold text-slate-300' : 'text-slate-600'
-                }`}
+ colIdx % 4 === 0 ? 'font-bold text-neutral-300' : 'text-neutral-600'
+ }`}
               >
                 {colIdx % 4 === 0 ? `M${Math.floor(colIdx / 4) + 1}` : `·`}
               </div>
@@ -358,18 +358,18 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
           </div>
 
           {/* 6 Tab Lines */}
-          <div className="relative rounded-lg border border-slate-800/80 bg-[#0f121a] py-2">
+          <div className="relative rounded-lg border border-neutral-800/80 bg-[#141414] py-2">
             {displayStrIndices.map((strIdx) => {
               const strLabel = tuning.labels[strIdx];
               return (
                 <div key={strIdx} className="relative flex h-7 items-center">
                   {/* String Tuning Label */}
-                  <div className="w-10 shrink-0 text-center font-mono text-xs font-bold text-slate-400">
+                  <div className="w-10 shrink-0 text-center font-mono text-xs font-bold text-neutral-400">
                     {strLabel}
                   </div>
 
                   {/* Horizontal Staff Line */}
-                  <div className="pointer-events-none absolute left-10 right-0 top-1/2 h-[1px] -translate-y-1/2 bg-slate-700/70" />
+                  <div className="pointer-events-none absolute left-10 right-0 top-1/2 h-[1px] -translate-y-1/2 bg-neutral-700/70" />
 
                   {/* Beat Cells */}
                   {columns.map((col, colIdx) => {
@@ -397,19 +397,19 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
                           }
                         }}
                         className={`relative z-10 flex h-7 flex-1 items-center justify-center font-mono text-xs transition-all focus:outline-none ${
-                          isBarStart ? 'border-l border-slate-700/80' : ''
-                        } ${isPlayhead ? 'bg-amber-500/15' : ''}`}
+ isBarStart ? 'border-l border-neutral-700/80' : ''
+ } ${isPlayhead ? 'bg-neutral-800' : ''}`}
                       >
                         <span
                           className={`flex h-6 min-w-[24px] items-center justify-center rounded px-1 font-mono text-xs transition-all ${
-                            isSelected
-                              ? 'border-2 border-amber-400 bg-amber-500/25 font-bold text-amber-200 shadow-sm'
-                              : fretVal !== null
-                              ? isPlayhead
-                                ? 'bg-amber-400 font-bold text-slate-950 scale-110'
-                                : 'bg-[#0f121a] font-bold text-cyan-300'
-                              : 'text-transparent hover:bg-slate-800/60 hover:text-slate-500'
-                          }`}
+ isSelected
+ ? 'border-2 border-neutral-600 bg-neutral-800 font-bold text-neutral-200 shadow-sm'
+ : fretVal !== null
+ ? isPlayhead
+ ? 'bg-neutral-100 font-bold text-neutral-950 scale-110'
+ : 'bg-[#141414] font-bold text-neutral-200'
+ : 'text-transparent hover:bg-neutral-800/60 hover:text-neutral-500'
+ }`}
                         >
                           {fretVal !== null
                             ? col.isHarmonic
@@ -425,8 +425,8 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
             })}
 
             {/* Right-Hand Picking / Articulation Row Below Staff */}
-            <div className="mt-1.5 flex items-center border-t border-slate-800/80 pt-1.5">
-              <div className="w-10 shrink-0 text-center font-mono text-[10px] text-slate-500">
+            <div className="mt-1.5 flex items-center border-t border-neutral-800/80 pt-1.5">
+              <div className="w-10 shrink-0 text-center font-mono text-[10px] text-neutral-500">
                 RH
               </div>
               {columns.map((col, colIdx) => {
@@ -437,10 +437,10 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
                     type="button"
                     onClick={() => setSelectedCell((prev) => ({ ...prev, colIdx }))}
                     className={`flex-1 text-center font-mono text-[10px] font-bold py-0.5 rounded transition-colors ${
-                      isSelectedCol
-                        ? 'bg-cyan-500/20 text-cyan-300'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
+ isSelectedCol
+ ? 'bg-neutral-800 text-neutral-200'
+ : 'text-neutral-400 hover:text-neutral-200'
+ }`}
                     title="Right-hand picking or articulation"
                   >
                     {col.rh || '·'}
@@ -453,10 +453,10 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
       </div>
 
       {/* Quick Fret Keypad & Articulation Toolbar (Touch / Mobile & Mouse Friendly) */}
-      <div className="space-y-2.5 rounded-xl border border-slate-800/90 bg-slate-900/60 p-3">
+      <div className="space-y-2.5 rounded-xl border border-neutral-800/90 bg-neutral-900/60 p-3">
         {/* Fret Numbers Row */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 font-mono text-[11px] font-semibold text-slate-400">
+          <span className="mr-1 font-mono text-[11px] font-semibold text-neutral-400">
             Set Fret (Str {6 - selectedCell.strIdx}, Step {selectedCell.colIdx + 1}):
           </span>
           {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15].map((f) => (
@@ -464,7 +464,7 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
               key={f}
               type="button"
               onClick={() => setCellFret(selectedCell.colIdx, selectedCell.strIdx, f)}
-              className="h-7 min-w-[28px] rounded-lg border border-slate-700/80 bg-slate-800 px-1.5 font-mono text-xs font-semibold text-slate-200 hover:border-amber-400 hover:bg-amber-500/20 active:scale-95"
+              className="h-7 min-w-[28px] rounded-lg border border-neutral-700/80 bg-neutral-800 px-1.5 font-mono text-xs font-semibold text-neutral-200 hover:border-neutral-600 hover:bg-neutral-700 active:scale-95"
             >
               {f}
             </button>
@@ -472,7 +472,7 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
           <button
             type="button"
             onClick={() => setCellFret(selectedCell.colIdx, selectedCell.strIdx, null)}
-            className="flex h-7 items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/25"
+            className="flex h-7 items-center gap-1 rounded-lg border border-neutral-600 bg-neutral-200/15 px-2.5 text-xs font-semibold text-neutral-200 hover:bg-white/25"
           >
             <Trash2 className="h-3 w-3" /> Clear Note
           </button>
@@ -481,7 +481,7 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
         {/* Picking / Articulation Row + Step Controls */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
           <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 font-mono text-[11px] font-semibold text-slate-400">
+            <span className="mr-1 font-mono text-[11px] font-semibold text-neutral-400">
               Picking / Tech:
             </span>
             {RH_MARKERS.map((marker) => (
@@ -490,10 +490,10 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
                 type="button"
                 onClick={() => setColumnRh(selectedCell.colIdx, marker)}
                 className={`rounded-md border px-2 py-1 font-mono text-[11px] font-semibold transition-all ${
-                  columns[selectedCell.colIdx]?.rh === marker
-                    ? 'border-cyan-400 bg-cyan-500/25 text-cyan-200'
-                    : 'border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200'
-                }`}
+ columns[selectedCell.colIdx]?.rh === marker
+ ? 'border-neutral-600 bg-neutral-800 text-neutral-200'
+ : 'border-neutral-800 bg-neutral-950 text-neutral-400 hover:text-neutral-200'
+ }`}
               >
                 {marker}
               </button>
@@ -504,14 +504,14 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
             <button
               type="button"
               onClick={addFourSteps}
-              className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:border-slate-500"
+              className="flex items-center gap-1 rounded-lg border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-xs text-neutral-200 hover:border-neutral-500"
             >
               <Plus className="h-3 w-3" /> 4 Steps
             </button>
             <button
               type="button"
               onClick={trimFourSteps}
-              className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:border-slate-500"
+              className="flex items-center gap-1 rounded-lg border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-xs text-neutral-200 hover:border-neutral-500"
             >
               <Minus className="h-3 w-3" /> 4 Steps
             </button>
@@ -520,7 +520,7 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
               onClick={() =>
                 setColumns(lesson.columns.map((c) => ({ ...c, frets: [...c.frets] })))
               }
-              className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-400 hover:text-slate-200"
+              className="flex items-center gap-1 rounded-lg border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-xs text-neutral-400 hover:text-neutral-200"
               title="Reset tab to original"
             >
               <RotateCcw className="h-3 w-3" /> Reset
@@ -530,20 +530,20 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
       </div>
 
       {/* Save Custom Lesson Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-600 bg-neutral-800 p-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-semibold text-amber-300">Save Edited Tab:</span>
+          <span className="font-semibold text-neutral-200">Save Edited Tab:</span>
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Lesson Title..."
-            className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-slate-100 focus:border-amber-500 focus:outline-none"
+            className="rounded-lg border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-xs text-neutral-100 focus:border-neutral-600 focus:outline-none"
           />
           <select
             value={stage}
             onChange={(e) => setStage(e.target.value as LessonStage)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 focus:outline-none"
+            className="rounded-lg border border-neutral-700 bg-neutral-900 px-2 py-1 text-xs text-neutral-200 focus:outline-none"
           >
             <option value="warmups">1. Warm-Ups</option>
             <option value="chords_arps">2. Chords &amp; Arpeggios</option>
@@ -558,7 +558,7 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
             <button
               type="button"
               onClick={() => onDeleteCustomLesson(lesson.id)}
-              className="flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/25"
+              className="flex items-center gap-1 rounded-lg border border-neutral-600 bg-neutral-200/15 px-3 py-1.5 text-xs font-semibold text-neutral-200 hover:bg-white/25"
             >
               <Trash2 className="h-3.5 w-3.5" /> Delete Custom
             </button>
@@ -566,7 +566,7 @@ export const TabStaffEditor: React.FC<TabStaffEditorProps> = ({
           <button
             type="button"
             onClick={handleSaveCustom}
-            className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
+            className="flex items-center gap-1.5 rounded-lg bg-neutral-100 px-4 py-1.5 text-xs font-bold text-neutral-950 hover:bg-white"
           >
             {savedToast ? <Check className="h-3.5 w-3.5" /> : <Save className="h-3.5 w-3.5" />}
             <span>{savedToast ? 'Saved to Custom Lessons!' : 'Save as Custom Lesson'}</span>

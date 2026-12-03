@@ -118,17 +118,17 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Controls Bar */}
-      <div className="grid gap-4 rounded-xl border border-slate-800 bg-[#13151c] p-4 lg:grid-cols-12">
+      <div className="grid gap-4 rounded-xl border border-neutral-800 bg-[#141414] p-4 lg:grid-cols-12">
         {/* Root Picker */}
         <div className="lg:col-span-6">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
               Root Center
             </span>
             <button
               type="button"
               onClick={() => setPreferFlat(!preferFlat)}
-              className="rounded border border-slate-700 bg-slate-800/80 px-2 py-0.5 font-mono text-[11px] text-slate-300 hover:border-amber-500/50"
+              className="rounded border border-neutral-700 bg-neutral-800/80 px-2 py-0.5 font-mono text-[11px] text-neutral-300 hover:border-neutral-600"
             >
               Spelling: {preferFlat ? 'Flats (b)' : 'Sharps (#)'}
             </button>
@@ -140,10 +140,10 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                 type="button"
                 onClick={() => setRootPc(pc)}
                 className={`rounded-lg py-1.5 font-mono text-xs font-semibold transition-all ${
-                  rootPc === pc
-                    ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                    : 'bg-slate-800/70 text-slate-300 hover:bg-slate-700'
-                }`}
+ rootPc === pc
+ ? 'bg-neutral-100 text-neutral-950 shadow-md '
+ : 'bg-neutral-800/70 text-neutral-300 hover:bg-neutral-700'
+ }`}
               >
                 {n}
               </button>
@@ -154,7 +154,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
         {/* Display & Window Controls */}
         <div className="flex flex-wrap items-end gap-3 lg:col-span-6 lg:justify-end">
           <div>
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-400">
               Neck Window
             </span>
             <select
@@ -162,7 +162,7 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                 (w) => w.range[0] === fretWindow[0] && w.range[1] === fretWindow[1]
               )}
               onChange={(e) => setFretWindow(WINDOWS[Number(e.target.value)].range)}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 focus:border-amber-500 focus:outline-none"
+              className="rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs text-neutral-200 focus:border-neutral-600 focus:outline-none"
             >
               {WINDOWS.map((w, idx) => (
                 <option key={w.label} value={idx}>
@@ -173,16 +173,16 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
           </div>
 
           <div>
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-400">
               Labels
             </span>
-            <div className="flex rounded-lg border border-slate-700 bg-slate-900 p-0.5">
+            <div className="flex rounded-lg border border-neutral-700 bg-neutral-900 p-0.5">
               <button
                 type="button"
                 onClick={() => setLabelMode('intervals')}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-                  labelMode === 'intervals' ? 'bg-slate-700 text-amber-300' : 'text-slate-400'
-                }`}
+ labelMode === 'intervals' ? 'bg-neutral-700 text-neutral-200' : 'text-neutral-400'
+ }`}
               >
                 Intervals
               </button>
@@ -190,8 +190,8 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                 type="button"
                 onClick={() => setLabelMode('notes')}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-                  labelMode === 'notes' ? 'bg-slate-700 text-amber-300' : 'text-slate-400'
-                }`}
+ labelMode === 'notes' ? 'bg-neutral-700 text-neutral-200' : 'text-neutral-400'
+ }`}
               >
                 Notes
               </button>
@@ -202,10 +202,10 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
             type="button"
             onClick={handlePlayScale}
             className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
-              isPlaying
-                ? 'bg-rose-500/90 text-white hover:bg-rose-500'
-                : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
-            }`}
+ isPlaying
+ ? 'bg-neutral-200 text-neutral-950 hover:bg-white'
+ : 'bg-neutral-100 text-neutral-950 hover:bg-white'
+ }`}
           >
             {isPlaying ? <Square className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             {isPlaying ? 'Stop' : 'Audition Scale'}
@@ -226,10 +226,10 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                 if (first) setScaleId(first.id);
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                category === cat
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                  : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
-              }`}
+ category === cat
+ ? 'bg-neutral-800 text-neutral-200 border border-neutral-600'
+ : 'bg-neutral-900 text-neutral-400 border border-neutral-800 hover:text-neutral-200'
+ }`}
             >
               {cat}
             </button>
@@ -243,13 +243,13 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               type="button"
               onClick={() => setScaleId(s.id)}
               className={`rounded-lg border px-3 py-2 text-left text-xs transition-all ${
-                selectedScale.id === s.id
-                  ? 'border-amber-500/60 bg-amber-500/10 text-amber-200'
-                  : 'border-slate-800 bg-[#13151c] text-slate-300 hover:border-slate-700'
-              }`}
+ selectedScale.id === s.id
+ ? 'border-neutral-600 bg-neutral-800 text-neutral-200'
+ : 'border-neutral-800 bg-[#141414] text-neutral-300 hover:border-neutral-700'
+ }`}
             >
               <div className="font-semibold">{s.name}</div>
-              <div className="mt-0.5 font-mono text-[10px] text-slate-400">{s.formula}</div>
+              <div className="mt-0.5 font-mono text-[10px] text-neutral-400">{s.formula}</div>
             </button>
           ))}
         </div>
@@ -257,9 +257,9 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
 
       {/* Mode Brightness Spectrum (for Diatonic Modes) */}
       {category === 'Diatonic & Modes' && (
-        <div className="rounded-xl border border-slate-800 bg-[#13151c] p-3">
-          <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
-            <span className="font-semibold text-slate-300">
+        <div className="rounded-xl border border-neutral-800 bg-[#141414] p-3">
+          <div className="mb-2 flex items-center justify-between text-xs text-neutral-400">
+            <span className="font-semibold text-neutral-300">
               Parallel Mode Brightness Spectrum (Root: {getNoteName(rootPc, preferFlat)})
             </span>
             <span className="font-mono text-[11px]">Brightest (#4) → Darkest (b2, b5)</span>
@@ -274,10 +274,10 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                   type="button"
                   onClick={() => setScaleId(m.id)}
                   className={`rounded-lg px-2 py-1.5 text-center text-[11px] font-medium transition-all ${
-                    active
-                      ? 'bg-cyan-500 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
-                      : 'bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
-                  }`}
+ active
+ ? 'bg-neutral-100 text-neutral-950 font-bold shadow-md '
+ : 'bg-neutral-900 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200'
+ }`}
                 >
                   <div className="truncate">{m.name.split(' ')[0]}</div>
                   <div className="mt-0.5 text-[9px] opacity-75">
@@ -306,8 +306,8 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
 
       {/* Theory Breakdown + Diatonic Chords */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-800 bg-[#13151c] p-4 space-y-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-amber-300">
+        <div className="rounded-xl border border-neutral-800 bg-[#141414] p-4 space-y-3">
+          <div className="flex items-center gap-2 text-sm font-semibold text-neutral-200">
             <Sparkles className="h-4 w-4" />
             <span>
               {getNoteName(rootPc, preferFlat)} {selectedScale.name} — Breakdown
@@ -320,12 +320,12 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                 <div
                   key={semi}
                   className={`rounded-lg border px-2.5 py-1.5 text-center font-mono text-xs ${
-                    semi === 0
-                      ? 'border-amber-500/50 bg-amber-500/15 text-amber-300'
-                      : isChar
-                      ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300'
-                      : 'border-slate-700 bg-slate-900 text-slate-300'
-                  }`}
+ semi === 0
+ ? 'border-neutral-600 bg-neutral-800 text-neutral-200'
+ : isChar
+ ? 'border-neutral-600 bg-neutral-800 text-neutral-200'
+ : 'border-neutral-700 bg-neutral-900 text-neutral-300'
+ }`}
                 >
                   <div className="font-bold">{getNoteName(rootPc + semi, preferFlat)}</div>
                   <div className="text-[10px] opacity-80">
@@ -335,22 +335,22 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
               );
             })}
           </div>
-          <div className="space-y-2 pt-1 text-xs text-slate-300 leading-relaxed">
+          <div className="space-y-2 pt-1 text-xs text-neutral-300 leading-relaxed">
             <p>
-              <span className="font-semibold text-amber-400">Classical / Acoustic: </span>
+              <span className="font-semibold text-neutral-200">Classical / Acoustic: </span>
               {selectedScale.classicalUse}
             </p>
             <p>
-              <span className="font-semibold text-cyan-400">Electric / Polyphia Bridge: </span>
+              <span className="font-semibold text-neutral-200">Electric / Polyphia Bridge: </span>
               {selectedScale.modernUse}
             </p>
           </div>
         </div>
 
         {/* Diatonic Chords */}
-        <div className="rounded-xl border border-slate-800 bg-[#13151c] p-4">
+        <div className="rounded-xl border border-neutral-800 bg-[#141414] p-4">
           <div className="mb-3 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-semibold text-cyan-300">
+            <div className="flex items-center gap-2 text-sm font-semibold text-neutral-200">
               <Music2 className="h-4 w-4" />
               <span>Diatonic 7th Chords (Click to Audition)</span>
             </div>
@@ -367,21 +367,21 @@ export const ScalesView: React.FC<ScalesViewProps> = ({
                     key={idx}
                     type="button"
                     onClick={() => playDiatonicChord(idx, q)}
-                    className="rounded-lg border border-slate-800 bg-slate-900/90 p-2.5 text-left transition-all hover:border-cyan-500/50 hover:bg-slate-800"
+                    className="rounded-lg border border-neutral-800 bg-neutral-900/90 p-2.5 text-left transition-all hover:border-neutral-600 hover:bg-neutral-800"
                   >
-                    <div className="font-mono text-[10px] text-slate-400">
+                    <div className="font-mono text-[10px] text-neutral-400">
                       {roman} {q}
                     </div>
-                    <div className="mt-0.5 font-mono text-sm font-bold text-slate-100">
+                    <div className="mt-0.5 font-mono text-sm font-bold text-neutral-100">
                       {degNote}
-                      <span className="text-cyan-400">{q}</span>
+                      <span className="text-neutral-200">{q}</span>
                     </div>
                   </button>
                 );
               })}
             </div>
           ) : (
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-neutral-400">
               This symmetrical/pentatonic scale is typically used melodically or over static dominant/minor vamps rather than generating 7-note tertian diatonic harmony.
             </p>
           )}

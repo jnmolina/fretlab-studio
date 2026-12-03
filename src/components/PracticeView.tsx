@@ -150,14 +150,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ tone }) => {
   return (
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Ear & Theory Quiz */}
-      <div className="rounded-xl border border-slate-800 bg-[#13151c] p-5 space-y-4 lg:col-span-6">
+      <div className="rounded-xl border border-neutral-800 bg-[#141414] p-5 space-y-4 lg:col-span-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm font-bold text-amber-300">
+          <div className="flex items-center gap-2 text-sm font-bold text-neutral-200">
             <Award className="h-4 w-4" />
             <span>Ear & Harmonic Recognition Lab</span>
           </div>
-          <span className="font-mono text-xs text-slate-400">
-            Score: <strong className="text-cyan-300">{score.correct}</strong> / {score.total}
+          <span className="font-mono text-xs text-neutral-400">
+            Score: <strong className="text-neutral-200">{score.correct}</strong> / {score.total}
           </span>
         </div>
 
@@ -168,10 +168,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ tone }) => {
               type="button"
               onClick={() => setQuizType(qt)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize ${
-                quizType === qt
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                  : 'bg-slate-900 text-slate-400 border border-slate-800'
-              }`}
+ quizType === qt
+ ? 'bg-neutral-800 text-neutral-200 border border-neutral-600'
+ : 'bg-neutral-900 text-neutral-400 border border-neutral-800'
+ }`}
             >
               {qt}
             </button>
@@ -180,12 +180,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ tone }) => {
 
         {question && (
           <div className="space-y-4 pt-2">
-            <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/90 p-3.5">
-              <span className="text-xs text-slate-300">{question.prompt}</span>
+            <div className="flex items-center justify-between rounded-lg border border-neutral-800 bg-neutral-900/90 p-3.5">
+              <span className="text-xs text-neutral-300">{question.prompt}</span>
               <button
                 type="button"
                 onClick={question.play}
-                className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400"
+                className="flex items-center gap-1.5 rounded-lg bg-neutral-100 px-3.5 py-2 text-xs font-semibold text-neutral-950 hover:bg-white"
               >
                 <Volume2 className="h-3.5 w-3.5" /> Play Audio
               </button>
@@ -196,10 +196,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ tone }) => {
                 const isCorrect = opt === question.answer;
                 const isSelected = opt === selectedAns;
                 let cls =
-                  'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-600';
+                  'border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-neutral-600';
                 if (selectedAns) {
-                  if (isCorrect) cls = 'border-emerald-500 bg-emerald-500/20 text-emerald-200';
-                  else if (isSelected) cls = 'border-rose-500 bg-rose-500/20 text-rose-200';
+                  if (isCorrect) cls = 'border-neutral-600 bg-neutral-800 text-neutral-200';
+                  else if (isSelected) cls = 'border-neutral-600 bg-neutral-200/20 text-neutral-200';
                 }
                 return (
                   <button
@@ -216,7 +216,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ tone }) => {
 
             {selectedAns && (
               <div className="flex items-center justify-between pt-1">
-                <span className="text-xs font-medium text-slate-300">
+                <span className="text-xs font-medium text-neutral-300">
                   {selectedAns === question.answer
                     ? 'Nailed it!'
                     : `Answer: ${question.answer}`}
@@ -224,7 +224,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ tone }) => {
                 <button
                   type="button"
                   onClick={() => generateQuestion(quizType)}
-                  className="rounded-lg bg-cyan-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+                  className="rounded-lg bg-neutral-100 px-3.5 py-1.5 text-xs font-semibold text-neutral-950 hover:bg-white"
                 >
                   Next Question →
                 </button>
@@ -235,29 +235,29 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ tone }) => {
       </div>
 
       {/* Daily Practice Checklist */}
-      <div className="rounded-xl border border-slate-800 bg-[#13151c] p-5 space-y-4 lg:col-span-6">
+      <div className="rounded-xl border border-neutral-800 bg-[#141414] p-5 space-y-4 lg:col-span-6">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-bold text-slate-100">
+            <h3 className="text-sm font-bold text-neutral-100">
               60-Minute Classical → Hybrid Mastery Routine
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-neutral-400">
               {doneMinutes} / {totalMinutes} mins completed today (saved locally)
             </p>
           </div>
           <button
             type="button"
             onClick={() => setCompletedIds([])}
-            className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-slate-400 hover:text-slate-200"
+            className="flex items-center gap-1 rounded-lg border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-xs text-neutral-400 hover:text-neutral-200"
           >
             <RotateCcw className="h-3 w-3" /> Reset
           </button>
         </div>
 
         {/* Progress Bar */}
-        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-900">
           <div
-            className="h-full bg-gradient-to-r from-amber-500 to-cyan-400 transition-all duration-300"
+            className="h-full bg-neutral-100 transition-all duration-300"
             style={{ width: `${(doneMinutes / totalMinutes) * 100}%` }}
           />
         </div>
@@ -271,24 +271,24 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ tone }) => {
                 type="button"
                 onClick={() => toggleRoutine(item.id)}
                 className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-all ${
-                  done
-                    ? 'border-emerald-500/40 bg-emerald-500/10'
-                    : 'border-slate-800 bg-slate-900/80 hover:border-slate-700'
-                }`}
+ done
+ ? 'border-neutral-600 bg-neutral-800'
+ : 'border-neutral-800 bg-neutral-900/80 hover:border-neutral-700'
+ }`}
               >
                 {done ? (
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-neutral-200" />
                 ) : (
-                  <Circle className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+                  <Circle className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" />
                 )}
                 <div className="flex-1">
-                  <div className={`text-xs font-medium ${done ? 'line-through text-slate-400' : 'text-slate-200'}`}>
+                  <div className={`text-xs font-medium ${done ? 'line-through text-neutral-400' : 'text-neutral-200'}`}>
                     {item.label}
                   </div>
                   <div className="mt-1 flex items-center gap-2 font-mono text-[10px]">
-                    <span className="text-amber-400">{item.minutes} min</span>
-                    <span className="text-slate-500">•</span>
-                    <span className="text-cyan-400">{item.track}</span>
+                    <span className="text-neutral-200">{item.minutes} min</span>
+                    <span className="text-neutral-500">•</span>
+                    <span className="text-neutral-200">{item.track}</span>
                   </div>
                 </div>
               </button>

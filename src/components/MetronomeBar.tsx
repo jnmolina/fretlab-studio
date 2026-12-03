@@ -48,13 +48,13 @@ export const MetronomeBar: React.FC = () => {
   };
 
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1.5 text-xs">
+    <div className="flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/90 px-2.5 py-1.5 text-xs">
       <button
         type="button"
         onClick={() => (running ? stop() : setRunning(true))}
         className={`flex h-6 w-6 items-center justify-center rounded ${
-          running ? 'bg-rose-500 text-white' : 'bg-amber-500 text-slate-950'
-        }`}
+ running ? 'bg-neutral-200 text-neutral-950' : 'bg-neutral-100 text-neutral-950'
+ }`}
         title="Toggle Metronome"
       >
         {running ? <Square className="h-3 w-3" /> : <Play className="h-3 w-3" />}
@@ -66,14 +66,14 @@ export const MetronomeBar: React.FC = () => {
         max={220}
         value={bpm}
         onChange={(e) => setBpm(Math.min(220, Math.max(40, Number(e.target.value) || 40)))}
-        className="w-12 rounded bg-slate-950 px-1.5 py-0.5 text-center font-mono text-xs text-amber-300 focus:outline-none"
+        className="w-12 rounded bg-neutral-950 px-1.5 py-0.5 text-center font-mono text-xs text-neutral-200 focus:outline-none"
       />
-      <span className="font-mono text-[10px] text-slate-400">BPM</span>
+      <span className="font-mono text-[10px] text-neutral-400">BPM</span>
 
       <button
         type="button"
         onClick={handleTap}
-        className="rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300 hover:border-cyan-500/50"
+        className="rounded border border-neutral-700 bg-neutral-800 px-2 py-0.5 text-[10px] font-semibold text-neutral-300 hover:border-neutral-600"
       >
         Tap
       </button>
@@ -83,12 +83,12 @@ export const MetronomeBar: React.FC = () => {
           <span
             key={b}
             className={`h-2 w-2 rounded-full transition-all ${
-              running && beat === b
-                ? b === 1
-                  ? 'bg-amber-400 scale-125'
-                  : 'bg-cyan-400 scale-110'
-                : 'bg-slate-700'
-            }`}
+ running && beat === b
+ ? b === 1
+ ? 'bg-neutral-100 scale-125'
+ : 'bg-neutral-100 scale-110'
+ : 'bg-neutral-700'
+ }`}
           />
         ))}
       </div>

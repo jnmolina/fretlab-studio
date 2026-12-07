@@ -11,6 +11,7 @@ import {
   Columns,
   Dices,
   FileMusic,
+  FileText,
 } from 'lucide-react';
 import { CHROMATIC_FLAT, CHROMATIC_SHARP, TUNINGS, TuningId } from './lib/theory';
 import { GuitarTone } from './lib/audio';
@@ -25,6 +26,7 @@ import { PracticeView } from './components/PracticeView';
 import { SearchAssistantModal } from './components/SearchAssistantModal';
 import { RandomPracticeModal } from './components/RandomPracticeModal';
 import { ClasstabMidiView } from './components/ClasstabMidiView';
+import { TabReaderView } from './components/TabReaderView';
 import { RandomChallenge } from './lib/randomizer';
 import { TabLesson } from './lib/tabStore';
 
@@ -33,6 +35,7 @@ export type MainTabId =
   | 'scales'
   | 'chords'
   | 'theory_prog'
+  | 'tab_reader'
   | 'classtab'
   | 'roadmap';
 
@@ -48,7 +51,8 @@ const TABS: {
   { id: 'scales', label: 'Scales', shortLabel: 'Scales', icon: Music },
   { id: 'chords', label: 'Chords', shortLabel: 'Chords', icon: Grid },
   { id: 'theory_prog', label: 'Progressions', shortLabel: 'Harmony', icon: Compass },
-  { id: 'classtab', label: 'Classtab & MIDI', shortLabel: 'MIDI Tabs', icon: FileMusic },
+  { id: 'tab_reader', label: 'Tab Reader', shortLabel: 'Reader', icon: FileText },
+  { id: 'classtab', label: 'Classtab & MIDI', shortLabel: 'MIDI', icon: FileMusic },
   { id: 'roadmap', label: 'Roadmap & Ear', shortLabel: 'Roadmap', icon: BookOpen },
 ];
 
@@ -262,7 +266,7 @@ export function App() {
                 </select>
               </div>
 
-              {activeTab !== 'home' && activeTab !== 'classtab' && (
+              {activeTab !== 'home' && activeTab !== 'classtab' && activeTab !== 'tab_reader' && (
                 <BackingTrackBar
                   rootPc={rootPc}
                   preferFlat={preferFlat}
@@ -312,6 +316,15 @@ export function App() {
             tone={tone}
             rootPc={rootPc}
             setRootPc={setRootPc}
+            preferFlat={preferFlat}
+          />
+        )}
+
+        {activeTab === 'tab_reader' && (
+          <TabReaderView
+            tuning={tuning}
+            tone={tone}
+            rootPc={rootPc}
             preferFlat={preferFlat}
           />
         )}

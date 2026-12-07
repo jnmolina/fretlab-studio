@@ -60,7 +60,8 @@ export const TabReaderView: React.FC<TabReaderViewProps> = ({
   const [speedMult, setSpeedMult] = useState<number>(1.0);
   const [timingMode, setTimingMode] = useState<TimingMode>('auto');
   const [loop, setLoop] = useState<boolean>(true);
-  const [showFretboard, setShowFretboard] = useState<boolean>(true);
+  const [showFretboard, setShowFretboard] = useState<boolean>(false);
+  const [tabFontSize, setTabFontSize] = useState<'sm' | 'md' | 'lg'>('md');
   const [isEditingSource, setIsEditingSource] = useState<boolean>(false);
 
   // URL fetch helper state
@@ -553,6 +554,25 @@ export const TabReaderView: React.FC<TabReaderViewProps> = ({
             </div>
 
             <div className="flex items-center gap-2">
+              {/* Tab Font Size S / M / L */}
+              <div className="flex items-center gap-0.5 rounded-xl border border-neutral-800 bg-[#0a0a0a] p-1">
+                {(['sm', 'md', 'lg'] as const).map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    onClick={() => setTabFontSize(sz)}
+                    className={`rounded-lg px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                      tabFontSize === sz
+                        ? 'bg-blue-600 text-white'
+                        : 'text-neutral-400 hover:text-white'
+                    }`}
+                    title="Tab text size"
+                  >
+                    {sz}
+                  </button>
+                ))}
+              </div>
+
               <button
                 type="button"
                 onClick={() => setLoop(!loop)}
@@ -576,7 +596,7 @@ export const TabReaderView: React.FC<TabReaderViewProps> = ({
                 }`}
               >
                 {showFretboard ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
-                <span>{showFretboard ? 'Neck: ON' : 'Tab Only'}</span>
+                <span>{showFretboard ? 'Mini Neck: ON' : 'Show Mini Neck'}</span>
               </button>
             </div>
           </div>
@@ -610,7 +630,7 @@ export const TabReaderView: React.FC<TabReaderViewProps> = ({
           </div>
         )}
 
-        {/* Optional Live Synced Fretboard */}
+        {/* Optional Compact Live Synced Fretboard */}
         {showFretboard && parsed.allSteps.length > 0 && (
           <Fretboard
             tuning={tuning}
@@ -621,10 +641,11 @@ export const TabReaderView: React.FC<TabReaderViewProps> = ({
             fretWindow={[0, 15]}
             labelMode="notes"
             chordOverride={liveFretOverrides}
+            compact={true}
           />
         )}
 
-        {/* Interactive Formatted ASCII Tab Display */}
+        {/* Interactive Formatted ASCII Tab Display (Syntax-Highlighted for High Readability) */}
         <div className="rounded-2xl border border-neutral-800 bg-[#141414] p-4 sm:p-5 space-y-5">
           {parsed.blocks.length === 0 ? (
             <div className="rounded-xl border border-dashed border-neutral-700 bg-[#0a0a0a] p-8 text-center space-y-3">
@@ -643,94 +664,126 @@ export const TabReaderView: React.FC<TabReaderViewProps> = ({
               </button>
             </div>
           ) : (
-            parsed.blocks.map((blk) => (
-              <div key={blk.blockIdx} className="space-y-2">
-                {blk.section && (
-                  <div className="inline-block rounded-md bg-blue-600/20 px-2.5 py-0.5 font-mono text-xs font-bold text-blue-300">
-                    {blk.section}
-                  </div>
-                )}
-
-                <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-[#0a0a0a] p-3.5">
-                  <div className="inline-block min-w-full font-mono text-xs leading-6 sm:text-[13px]">
-                    {blk.lines.map((line, lIdx) => {
-                      const activeColInThisBlock =
-                        activeStep && activeStep.blockIdx === blk.blockIdx
-                          ? activeStep.charCol
-                          : -1;
-
-                      // Render character-by-character only around the active playhead for ultra-crisp highlighting
-                      if (activeColInThisBlock >= 0 && activeColInThisBlock < line.length) {
-                        const isTwoDigit =
-                          /[0-9]/.test(line[activeColInThisBlock]) &&
-                          activeColInThisBlock + 1 < line.length &&
-                          /[0-9]/.test(line[activeColInThisBlock + 1]);
-                        const spanLen = isTwoDigit ? 2 : 1;
-                        const before = line.slice(0, activeColInThisBlock);
-                        const activeChars = line.slice(
-                          activeColInThisBlock,
-                          activeColInThisBlock + spanLen
-                        );
-                        const after = line.slice(activeColInThisBlock + spanLen);
-                        const hasFret = /[0-9]/.test(activeChars);
-
-                        return (
-                          <div key={lIdx} className="whitespace-pre text-neutral-300">
-                            <span>{before}</span>
-                            <span
-                              className={
-                                hasFret
-                                  ? 'rounded bg-yellow-400 px-0.5 font-extrabold text-neutral-950'
-                                  : 'bg-blue-600/35 text-blue-200'
-                              }
-                            >
-                              {activeChars}
-                            </span>
-                            <span>{after}</span>
-                          </div>
-                        );
-                      }
-
-                      return (
-                        <div key={lIdx} className="whitespace-pre text-neutral-300">
-                          {line}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Clickable Beat Scrubber Chips for this Block */}
-                  {blk.columns.length > 0 && (
-                    <div className="mt-2.5 flex flex-wrap items-center gap-1 border-t border-neutral-800/80 pt-2">
-                      <span className="mr-1 font-mono text-[10px] text-neutral-500">
-                        Jump to beat:
+            parsed.blocks.map((blk) => {
+              const renderHighlightedSlice = (text: string) =>
+                text.split(/([0-9]+|[hHpPsSbBrR/\\~xX<>]+)/g).map((part, idx) => {
+                  if (!part) return null;
+                  if (/^[0-9]+$/.test(part)) {
+                    return (
+                      <span key={idx} className="font-bold text-white">
+                        {part}
                       </span>
-                      {blk.columns.map((c) => {
-                        const isCurrent = c.stepIndex === activeStepIdx;
-                        const label = c.notes.map((n) => n.fret).join('/');
+                    );
+                  }
+                  if (/^[hHpPsSbBrR/\\~xX<>]+$/.test(part)) {
+                    return (
+                      <span key={idx} className="font-semibold text-blue-400">
+                        {part}
+                      </span>
+                    );
+                  }
+                  return (
+                    <span key={idx} className="text-neutral-600">
+                      {part}
+                    </span>
+                  );
+                });
+
+              const fontClass =
+                tabFontSize === 'lg'
+                  ? 'text-base leading-7'
+                  : tabFontSize === 'sm'
+                  ? 'text-xs leading-5'
+                  : 'text-sm leading-6';
+
+              return (
+                <div key={blk.blockIdx} className="space-y-2">
+                  {blk.section && (
+                    <div className="inline-block rounded-md bg-blue-600/20 px-2.5 py-0.5 font-mono text-xs font-bold text-blue-300">
+                      {blk.section}
+                    </div>
+                  )}
+
+                  <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-[#0a0a0a] p-4">
+                    <div className={`inline-block min-w-full font-mono ${fontClass}`}>
+                      {blk.lines.map((line, lIdx) => {
+                        const activeColInThisBlock =
+                          activeStep && activeStep.blockIdx === blk.blockIdx
+                            ? activeStep.charCol
+                            : -1;
+
+                        if (activeColInThisBlock >= 0 && activeColInThisBlock < line.length) {
+                          const isTwoDigit =
+                            /[0-9]/.test(line[activeColInThisBlock]) &&
+                            activeColInThisBlock + 1 < line.length &&
+                            /[0-9]/.test(line[activeColInThisBlock + 1]);
+                          const spanLen = isTwoDigit ? 2 : 1;
+                          const before = line.slice(0, activeColInThisBlock);
+                          const activeChars = line.slice(
+                            activeColInThisBlock,
+                            activeColInThisBlock + spanLen
+                          );
+                          const after = line.slice(activeColInThisBlock + spanLen);
+                          const hasFret = /[0-9]/.test(activeChars);
+
+                          return (
+                            <div key={lIdx} className="whitespace-pre">
+                              {renderHighlightedSlice(before)}
+                              <span
+                                className={
+                                  hasFret
+                                    ? 'rounded bg-yellow-400 px-0.5 font-extrabold text-neutral-950'
+                                    : 'bg-blue-600/35 text-blue-200'
+                                }
+                              >
+                                {activeChars}
+                              </span>
+                              {renderHighlightedSlice(after)}
+                            </div>
+                          );
+                        }
+
                         return (
-                          <button
-                            key={c.stepIndex}
-                            type="button"
-                            onClick={() => {
-                              setActiveStepIdx(c.stepIndex);
-                              playStepAudio(c);
-                            }}
-                            className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold transition-colors ${
-                              isCurrent
-                                ? 'bg-yellow-400 text-neutral-950'
-                                : 'bg-neutral-900 text-blue-400 hover:bg-neutral-800'
-                            }`}
-                          >
-                            {label}
-                          </button>
+                          <div key={lIdx} className="whitespace-pre">
+                            {renderHighlightedSlice(line)}
+                          </div>
                         );
                       })}
                     </div>
-                  )}
+
+                    {/* Clickable Beat Scrubber Chips for this Block */}
+                    {blk.columns.length > 0 && (
+                      <div className="mt-3 flex flex-wrap items-center gap-1 border-t border-neutral-800/80 pt-2">
+                        <span className="mr-1 font-mono text-[10px] text-neutral-500">
+                          Jump to beat:
+                        </span>
+                        {blk.columns.map((c) => {
+                          const isCurrent = c.stepIndex === activeStepIdx;
+                          const label = c.notes.map((n) => n.fret).join('/');
+                          return (
+                            <button
+                              key={c.stepIndex}
+                              type="button"
+                              onClick={() => {
+                                setActiveStepIdx(c.stepIndex);
+                                playStepAudio(c);
+                              }}
+                              className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold transition-colors ${
+                                isCurrent
+                                  ? 'bg-yellow-400 text-neutral-950'
+                                  : 'bg-neutral-900 text-blue-400 hover:bg-neutral-800'
+                              }`}
+                            >
+                              {label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </div>

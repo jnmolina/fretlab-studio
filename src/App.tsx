@@ -12,6 +12,7 @@ import {
   Dices,
   FileMusic,
   FileText,
+  Radio,
 } from 'lucide-react';
 import { CHROMATIC_FLAT, CHROMATIC_SHARP, TUNINGS, TuningId } from './lib/theory';
 import { GuitarTone } from './lib/audio';
@@ -25,6 +26,7 @@ import { ProgressionsView } from './components/ProgressionsView';
 import { PracticeView } from './components/PracticeView';
 import { SearchAssistantModal } from './components/SearchAssistantModal';
 import { RandomPracticeModal } from './components/RandomPracticeModal';
+import { TunerModal } from './components/TunerModal';
 import { ClasstabMidiView } from './components/ClasstabMidiView';
 import { TabReaderView } from './components/TabReaderView';
 import { RandomChallenge } from './lib/randomizer';
@@ -72,6 +74,7 @@ export function App() {
   const [roadmapSubTab, setRoadmapSubTab] = useState<'plan' | 'ear'>('plan');
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
   const [isRandomOpen, setIsRandomOpen] = useState<boolean>(false);
+  const [isTunerOpen, setIsTunerOpen] = useState<boolean>(false);
   const [externalLessonToLoad, setExternalLessonToLoad] = useState<TabLesson | null>(null);
 
   const [tone, setTone] = useState<GuitarTone>('classical');
@@ -176,8 +179,18 @@ export function App() {
             </nav>
           </div>
 
-          {/* Right: Random Practice Button + Search / Ask AI */}
+          {/* Right: Tuner + Random Practice Button + Search / Ask AI */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsTunerOpen(true)}
+              className="flex items-center gap-1.5 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-extrabold text-white transition-all hover:bg-blue-500"
+              title="Open Chromatic Guitar Tuner (Mic + Reference Tones)"
+            >
+              <Radio className="h-3.5 w-3.5" />
+              <span>Tuner</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setIsRandomOpen(true)}
@@ -528,6 +541,16 @@ export function App() {
           );
         })}
       </nav>
+
+      {/* Chromatic Guitar Tuner Modal */}
+      <TunerModal
+        isOpen={isTunerOpen}
+        onClose={() => setIsTunerOpen(false)}
+        tuning={tuning}
+        tuningId={tuningId}
+        onChangeTuning={setTuningId}
+        tone={tone}
+      />
 
       {/* Random Practice Generator Modal */}
       <RandomPracticeModal
